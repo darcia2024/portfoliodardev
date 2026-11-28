@@ -1113,6 +1113,56 @@ const projects: Project[] = [
       "A single scrolling page that moves from the product promise to the size of the private school market, the product (a parent directory, school websites, an admissions engine, and an AI co-pilot), and the funding terms, with a button to book a meeting.",
     technicalBuild: "A one-page site with interactive product previews, deployed on Vercel.",
   },
+  {
+    title: "Jembar Diesel Digital Shop",
+    slug: "jembar-diesel",
+    shortDescription:
+      "A digital shop concept for a diesel spare-parts store serving fishermen and workshops: catalogue, till, stock, and a customer credit book.",
+    summary:
+      "An offer with a clickable demo for a diesel spare-parts shop at a fishing harbour: buyers search parts by engine brand and type and order through WhatsApp, while the shop runs its till, stock, credit book, and daily report from one app.",
+    category: ["Product", "Web Apps", "Client Work"],
+    type: "Digital Shop / Clickable Demo",
+    status: "concept",
+    confidence: "verified",
+    featured: false,
+    role: ["Product Strategy", "UI/UX", "Full-Stack Development"],
+    year: "2026",
+    liveUrl: "https://darcia2024.github.io/penawarankonsep/jembar-diesel/demo/",
+    brandColor: "#0f3d75",
+    cover: "/jembar-diesel-cover-v1.png",
+    gallery: ["/jembar-diesel-gallery-1.webp", "/jembar-diesel-gallery-2.webp", "/jembar-diesel-gallery-3.webp"],
+    problem:
+      "Fishermen and workshops buy on credit and pay after a trip at sea, so the shop's debts live in a paper book, and buyers can only find out what is in stock by calling.",
+    solution:
+      "A parts catalogue searchable by engine brand and type with an order button to WhatsApp, a till with receipts, stock with low-stock alerts, a credit book per customer and per boat with polite WhatsApp reminders, a daily report, and in the larger package delivery orders, promo broadcasts, and workshop accounts.",
+    technicalBuild: "A clickable demo with sample data, built so the owner can try every package before choosing.",
+    notes: "Offer stage: the demo uses sample customers, parts, and figures.",
+  },
+  {
+    title: "Stroll Around Tour System",
+    slug: "stroll-around",
+    shortDescription:
+      "A registration and ticketing concept for a walking-tour community: schedules with seat quotas, QRIS commitment fees, WhatsApp tickets, and check-in.",
+    summary:
+      "An offer with a clickable demo for a walking-tour community running routes from Jakarta to Bogor, replacing Linktree, Google Forms, and manual transfer checks with one system from sign-up to check-in.",
+    category: ["Product", "Web Apps", "Travel", "Client Work"],
+    type: "Registration & Ticketing / Clickable Demo",
+    status: "concept",
+    confidence: "verified",
+    featured: false,
+    role: ["Product Strategy", "UI/UX", "Full-Stack Development"],
+    year: "2026",
+    liveUrl: "https://darcia2024.github.io/penawarankonsep/stroll-around/demo/",
+    brandColor: "#2f4a35",
+    cover: "/stroll-around-cover-v1.png",
+    gallery: ["/stroll-around-gallery-1.webp", "/stroll-around-gallery-2.webp", "/stroll-around-gallery-3.webp"],
+    problem:
+      "Each week the schedule was rewritten in a form, every commitment fee was matched against bank statements by hand, and tours could overbook because seats were not counted.",
+    solution:
+      "Tour schedules with seat quotas, a page for every route, commitment fees paid by QRIS and marked paid automatically, tickets, group links, and reminders sent on WhatsApp, check-in at the meeting point, and in the larger package private-trip quotes, an English version, and a digital member card.",
+    technicalBuild: "A clickable demo with sample participants and payments, built so the team can try each package before choosing.",
+    notes: "Offer stage: the demo uses sample participants, payments, and figures.",
+  },
 ];
 
 /** Merges in the Indonesian translation overlay when locale is "id"; falls back to English for any untranslated field. */

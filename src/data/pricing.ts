@@ -26,17 +26,17 @@ export const SERVICES = [
   {
     key: "onlineShop",
     tiers: [
-      { key: "storefront", price: 5_000_000, examples: [] },
-      { key: "tidyShop", price: 7_500_000, recommended: true, examples: ["kael"] },
-      { key: "merchant", price: 10_000_000, examples: [] },
+      { key: "storefront", price: 5_000_000, examples: ["jembar-diesel"] },
+      { key: "tidyShop", price: 7_500_000, recommended: true, examples: ["jembar-diesel", "kael"] },
+      { key: "merchant", price: 10_000_000, examples: ["jembar-diesel"] },
     ],
   },
   {
     key: "registration",
     tiers: [
-      { key: "tidy", price: 3_500_000, examples: [] },
-      { key: "smooth", price: 6_500_000, examples: [] },
-      { key: "grow", price: 9_500_000, recommended: true, examples: [] },
+      { key: "tidy", price: 3_500_000, examples: ["stroll-around"] },
+      { key: "smooth", price: 6_500_000, examples: ["stroll-around"] },
+      { key: "grow", price: 9_500_000, recommended: true, examples: ["stroll-around"] },
     ],
   },
   {

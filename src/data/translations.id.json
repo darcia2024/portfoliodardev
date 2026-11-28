@@ -374,5 +374,23 @@
     "problem": "Orang tua masih membandingkan sekolah swasta lewat brosur dan cerita dari mulut ke mulut, dan sebuah ide tahap awal harus menjelaskan pasar itu ke investor dalam beberapa menit.",
     "solution": "Satu halaman yang mengalir dari janji produk, besarnya pasar sekolah swasta, produknya (direktori untuk orang tua, website sekolah, mesin penerimaan siswa, dan AI co-pilot), sampai ketentuan pendanaan, dengan tombol untuk menjadwalkan pertemuan.",
     "technicalBuild": "Situs satu halaman dengan pratinjau produk yang interaktif, di-deploy di Vercel."
+  },
+  "jembar-diesel": {
+    "shortDescription": "Konsep toko digital untuk toko sparepart diesel langganan nelayan dan bengkel: katalog, kasir, stok, dan buku bon pelanggan.",
+    "summary": "Penawaran dengan demo yang bisa diklik untuk toko sparepart diesel di kawasan pelabuhan ikan: pembeli mencari part per merek dan tipe mesin lalu memesan lewat WhatsApp, sementara toko menjalankan kasir, stok, buku bon, dan laporan harian dari satu aplikasi.",
+    "type": "Toko Digital / Demo Interaktif",
+    "problem": "Nelayan dan bengkel membeli dengan bon dan membayar setelah pulang melaut, jadi utang pelanggan tercatat di buku kertas, dan pembeli hanya bisa tahu stok dengan menelepon.",
+    "solution": "Katalog part yang bisa dicari per merek dan tipe mesin dengan tombol pesan ke WhatsApp, kasir dengan nota, stok dengan peringatan hampir habis, buku bon per pelanggan dan per kapal dengan pengingat WhatsApp yang sopan, laporan harian, dan di paket terbesar ada pesan antar, broadcast promo, serta akun bengkel langganan.",
+    "technicalBuild": "Demo interaktif dengan data contoh, dibuat supaya pemilik bisa mencoba setiap paket sebelum memilih.",
+    "notes": "Tahap penawaran: demo memakai pelanggan, part, dan angka contoh."
+  },
+  "stroll-around": {
+    "shortDescription": "Konsep sistem pendaftaran dan tiket untuk komunitas walking tour: jadwal dengan kuota kursi, commitment fee QRIS, tiket WhatsApp, dan check-in.",
+    "summary": "Penawaran dengan demo yang bisa diklik untuk komunitas walking tour dengan rute dari Jakarta sampai Bogor, menggantikan Linktree, Google Form, dan cek transfer manual dengan satu sistem dari pendaftaran sampai check-in.",
+    "type": "Pendaftaran & Tiket / Demo Interaktif",
+    "problem": "Setiap minggu jadwal ditulis ulang di form, setiap commitment fee dicocokkan manual dengan mutasi rekening, dan tur bisa kelebihan peserta karena kursi tidak terhitung.",
+    "solution": "Jadwal tur dengan kuota kursi, halaman untuk setiap rute, commitment fee lewat QRIS yang tercatat lunas otomatis, tiket, link grup, dan pengingat lewat WhatsApp, check-in di titik kumpul, dan di paket terbesar ada penawaran private trip, versi bahasa Inggris, serta kartu member digital.",
+    "technicalBuild": "Demo interaktif dengan peserta dan pembayaran contoh, dibuat supaya tim bisa mencoba setiap paket sebelum memilih.",
+    "notes": "Tahap penawaran: demo memakai peserta, pembayaran, dan angka contoh."
   }
 }
