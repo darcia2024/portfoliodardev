@@ -290,10 +290,11 @@
     "extrasHowTo": "Cukup sebut kodenya saat chat, misalnya <code>U2</code> untuk 8 video AI UGC.",
     "extrasWaMessage": "Halo Daru, saya mau pesan {code}: {item}. Bisa dibantu?",
     "orderLabel": "Pesan",
+    "sampleLabel": "Contoh video",
     "extraGroups": {
       "eduVideo": { "title": "Video edukasi", "description": "Video pendek motion graphic untuk Reels dan TikTok, naskahnya disiapkan." },
       "ugcVideo": { "title": "Video AI UGC", "description": "Video promosi gaya testimoni yang dibuat dengan AI." },
-      "explainerVideo": { "title": "Video AI Explainer", "description": "Video penjelasan produk atau layanan yang dibuat dengan AI." },
+      "explainerVideo": { "title": "Video AI Explainer", "description": "Video penjelasan produk atau layanan yang dibuat dengan AI.", "sampleTitle": "Fikih Umrah 1 Menit · Ep. 02: Thawaf terputus iqamah", "sampleNote": "Video vertikal 1 menit untuk Reels dan TikTok, lengkap dengan dalil dan teks." },
       "onlineCv": { "title": "CV online", "description": "CV berbentuk halaman web yang enak dibuka HRD di HP." },
       "testimonial": { "title": "Web testimoni jamaah", "description": "Untuk muthowif dan travel umrah. Jamaah isi testimoni dan foto dari HP." },
       "design": { "title": "Desain", "description": "Logo, poster, cover, dan katalog cetak." }

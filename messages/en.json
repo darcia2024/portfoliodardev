@@ -272,10 +272,11 @@
     "extrasHowTo": "Just quote the code in chat, for example <code>U2</code> for 8 AI UGC videos.",
     "extrasWaMessage": "Hi Daru, I'd like to order {code}: {item}. Can you help?",
     "orderLabel": "Order",
+    "sampleLabel": "Sample video",
     "extraGroups": {
       "eduVideo": { "title": "Educational video", "description": "Short motion-graphic videos for Reels and TikTok, script included." },
       "ugcVideo": { "title": "AI UGC video", "description": "Testimonial-style promo videos made with AI." },
-      "explainerVideo": { "title": "AI explainer video", "description": "Videos explaining a product or service, made with AI." },
+      "explainerVideo": { "title": "AI explainer video", "description": "Videos explaining a product or service, made with AI.", "sampleTitle": "One-Minute Umrah Fiqh · Ep. 02: Tawaf interrupted by the iqamah", "sampleNote": "A one-minute vertical video for Reels and TikTok, with sources and captions." },
       "onlineCv": { "title": "Online CV", "description": "A CV as a web page that recruiters can open easily on a phone." },
       "testimonial": { "title": "Pilgrim testimonial site", "description": "For Umrah guides and agencies. Pilgrims submit reviews and photos from their phones." },
       "design": { "title": "Design", "description": "Logos, posters, covers, and printed catalogues." }

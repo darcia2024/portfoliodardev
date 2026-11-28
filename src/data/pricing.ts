@@ -83,6 +83,7 @@ export const EXTRA_GROUPS = [
   },
   {
     key: "explainerVideo",
+    sample: { video: "/videos/explainer-ep02.mp4", poster: "/videos/explainer-ep02-poster.jpg" },
     items: [
       { key: "explainerSingle", code: "X1", price: 300_000 },
       { key: "explainerPack8", code: "X2", price: 2_000_000 },

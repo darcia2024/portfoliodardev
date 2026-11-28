@@ -346,6 +346,30 @@ export default async function ProfilePage({
                     );
                   })}
                 </ul>
+                {"sample" in group && (
+                  <div className="mt-4 flex items-center gap-4 rounded-xl bg-background p-3">
+                    <video
+                      src={group.sample.video}
+                      poster={group.sample.poster}
+                      controls
+                      playsInline
+                      preload="none"
+                      className="no-print aspect-[9/16] w-28 shrink-0 rounded-lg bg-black object-cover sm:w-32"
+                    />
+                    <Image
+                      src={group.sample.poster}
+                      alt=""
+                      width={128}
+                      height={228}
+                      className="print-only hidden aspect-[9/16] w-28 shrink-0 rounded-lg object-cover"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted">{t("sampleLabel")}</p>
+                      <p className="mt-1 text-sm leading-snug text-foreground">{t(`extraGroups.${group.key}.sampleTitle`)}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{t(`extraGroups.${group.key}.sampleNote`)}</p>
+                    </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>
