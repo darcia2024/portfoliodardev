@@ -2,40 +2,82 @@
  * Services, packages and prices for the profile & pricelist page. Change the
  * numbers here; the page and its PDF both read from this file. Package names,
  * descriptions and feature lists live in messages/*.json under profilePage.services.
+ * Each package lists portfolio projects built at that level as its examples.
  */
 export const PRICES_VALID_FROM = { id: "November 2026", en: "November 2026" } as const;
 
 export const SERVICES = [
   {
     key: "businessWebsite",
-    exampleSlugs: ["pgs-tour", "dreammecca", "rudy-alfarizi", "aterra"],
     tiers: [
-      { key: "landing", price: 750_000 },
-      { key: "company", price: 1_500_000, recommended: true },
-      { key: "catalog", price: 3_500_000 },
+      { key: "landing", price: 750_000, examples: ["babas-hasan", "skolahin"] },
+      { key: "company", price: 1_500_000, recommended: true, examples: ["gallop-madinah", "pgs-tour"] },
+      { key: "catalog", price: 3_500_000, examples: ["dreammecca", "aterra"] },
+    ],
+  },
+  {
+    key: "onlineClass",
+    tiers: [
+      { key: "basic", price: 3_500_000, examples: ["kelas-aigypt"] },
+      { key: "complete", price: 5_000_000, recommended: true, examples: ["markaz-fiqih"] },
+      { key: "academy", price: 7_500_000, examples: ["perisa-azhariyah"] },
+    ],
+  },
+  {
+    key: "onlineShop",
+    tiers: [
+      { key: "storefront", price: 5_000_000, examples: [] },
+      { key: "tidyShop", price: 7_500_000, recommended: true, examples: ["kael"] },
+      { key: "merchant", price: 10_000_000, examples: [] },
+    ],
+  },
+  {
+    key: "registration",
+    tiers: [
+      { key: "tidy", price: 3_500_000, examples: [] },
+      { key: "smooth", price: 6_500_000, examples: [] },
+      { key: "grow", price: 9_500_000, recommended: true, examples: [] },
     ],
   },
   {
     key: "internalSystem",
-    exampleSlugs: ["hamasah-international", "barber-member-system", "katalis-erp", "el-massa-travel-management-system"],
     tiers: [
-      { key: "starter", price: 5_000_000 },
-      { key: "business", price: 10_000_000, recommended: true },
-      { key: "enterprise", price: 15_000_000, startingAt: true },
+      { key: "starter", price: 5_000_000, examples: ["barber-member-system"] },
+      { key: "business", price: 10_000_000, recommended: true, examples: ["katalis-erp", "el-massa-travel-management-system"] },
+      { key: "enterprise", price: 15_000_000, startingAt: true, examples: ["hamasah-international", "kpi-ppmi-mesir"] },
     ],
   },
   {
     key: "digitalProduct",
-    exampleSlugs: ["aina", "kelas-aigypt", "perisa-azhariyah", "kael"],
     tiers: [
-      { key: "mvp", price: 7_000_000 },
-      { key: "growth", price: 12_000_000, recommended: true },
-      { key: "scale", price: 25_000_000, startingAt: true },
+      { key: "mvp", price: 7_000_000, examples: ["perisa-azhariyah", "talqeeh"] },
+      { key: "growth", price: 12_000_000, recommended: true, examples: ["markaz-fiqih", "kelas-aigypt"] },
+      { key: "scale", price: 25_000_000, startingAt: true, examples: ["aina", "umrahme"] },
     ],
   },
 ] as const;
 
 export type ServiceKey = (typeof SERVICES)[number]["key"];
+
+/** Smaller services quoted in past offers; names and notes live in messages under profilePage.extras. */
+export const EXTRAS = [
+  { key: "videoTrial", price: 900_000 },
+  { key: "videoRoutine", price: 2_000_000 },
+  { key: "videoActive", price: 2_800_000 },
+  { key: "ugcSingle", price: 300_000 },
+  { key: "ugcPack8", price: 2_000_000 },
+  { key: "ugcPack10", price: 2_400_000 },
+  { key: "explainerSingle", price: 300_000 },
+  { key: "explainerPack8", price: 2_000_000 },
+  { key: "explainerPack10", price: 2_400_000 },
+  { key: "testimonialSite", price: 650_000 },
+  { key: "cvBasic", price: 450_000 },
+  { key: "cvPlus", price: 750_000 },
+  { key: "cvFull", price: 950_000 },
+  { key: "logo", price: 700_000 },
+  { key: "poster", price: 100_000, startingAt: true },
+  { key: "catalogPrint", price: 1_500_000 },
+] as const;
 
 /** "Rp1,5 jt" / "Rp750 rb" in Indonesian, "IDR 1.5M" / "IDR 750K" in English. */
 export function formatPrice(amount: number, locale: string) {

@@ -358,5 +358,21 @@
     "problem": "Menjual buku dalam bentuk PDF berarti pembeli pertama bisa membagikan filenya ke siapa saja.",
     "solution": "Buku disimpan dalam keadaan terenkripsi, jadi tidak ada PDF yang bisa diunduh, dan hanya terbuka di browser dengan kode akses yang valid. Panel admin membuat kode unik per pembeli dengan nomor WhatsApp-nya, memperingatkan duplikat, mencatat buku kas penjualan, dan menampilkan peringatan merah bila PDF mentah masih bisa diakses publik.",
     "technicalBuild": "Situs statis yang ringan dengan alat enkripsi berbasis browser untuk file buku dan database kecil untuk kode akses dan penjualan."
+  },
+  "babas-hasan": {
+    "shortDescription": "Website testimoni untuk muthowif umrah, tempat jamaah menulis dan merekam kesannya setelah pulang.",
+    "summary": "Situs satu halaman untuk Ustad Nasrudin Babas Hasan, Lc., muthowif umrah dan haji: foto pendampingan di lapangan, testimoni video yang direkam di hari kepulangan, ulasan tertulis per travel partner, dan kontak WhatsApp langsung.",
+    "type": "Landing Page / Website Testimoni",
+    "problem": "Reputasi seorang muthowif tersimpan di grup WhatsApp yang hilang setiap selesai perjalanan, jadi calon jamaah dan travel tidak bisa melihat kesan rombongan sebelumnya.",
+    "solution": "Jamaah menulis testimoni dan mengunggah foto sendiri, lalu langsung tampil di halaman; testimoni video diputar dalam carousel; ulasan bisa difilter per travel partner dan dibagikan ke WhatsApp.",
+    "technicalBuild": "Situs satu halaman yang ringan dengan formulir kiriman dan database kecil untuk testimoni, di-deploy di Vercel."
+  },
+  "skolahin": {
+    "shortDescription": "Situs pitch pre-seed untuk platform yang membuat cari sekolah semudah memesan hotel.",
+    "summary": "Situs investor satu halaman untuk Skolahin, direktori sekolah untuk orang tua sekaligus website dan sistem penerimaan untuk sekolah, yang memaparkan pasar, produk, dan putaran pendanaan pre-seed.",
+    "type": "Landing Page / Pitch Startup",
+    "problem": "Orang tua masih membandingkan sekolah swasta lewat brosur dan cerita dari mulut ke mulut, dan sebuah ide tahap awal harus menjelaskan pasar itu ke investor dalam beberapa menit.",
+    "solution": "Satu halaman yang mengalir dari janji produk, besarnya pasar sekolah swasta, produknya (direktori untuk orang tua, website sekolah, mesin penerimaan siswa, dan AI co-pilot), sampai ketentuan pendanaan, dengan tombol untuk menjadwalkan pertemuan.",
+    "technicalBuild": "Situs satu halaman dengan pratinjau produk yang interaktif, di-deploy di Vercel."
   }
 }

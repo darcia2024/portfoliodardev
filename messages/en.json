@@ -216,9 +216,9 @@
     "statDeliveries": "Client deliveries",
     "statDisciplines": "Disciplines covered",
     "pricingTitle": "Services & pricing",
-    "pricingSubtitle": "The three kinds of work asked for most. Prices below are starting points; the final figure depends on features and scale, agreed after a consultation.",
+    "pricingSubtitle": "Six services, each with three packages to choose from. Prices below are starting points; the final figure depends on features and scale, agreed after a consultation.",
     "startingFrom": "Starting from",
-    "recommended": "Recommended",
+    "recommended": "Best fit",
     "examplesLabel": "Example projects",
     "askThisPackage": "Ask about this package",
     "waMessage": "Hi Daru, I'm interested in the {tier} package for {service}. Could I get a quote?",
@@ -227,25 +227,68 @@
     "basedLabel": "Based in",
     "basedValue": "Indonesia & Cairo, Egypt",
     "validLabel": "Prices valid from",
+    "serviceIntro": {
+      "businessWebsite": { "title": "A convincing business website", "description": "For a business or service that needs a clear offer, refined visual identity, and an easy inquiry path." },
+      "onlineClass": { "title": "Online class website", "description": "For tutoring centres and learning institutions. Students sign up, pay, watch recordings, practise, and get certificates on your own website." },
+      "onlineShop": { "title": "Digital shop", "description": "For shops and businesses. A catalogue buyers can search, orders that arrive in WhatsApp, and the till and stock in one place." },
+      "registration": { "title": "Registration and ticketing system", "description": "For tours, events, and communities. Participants sign up and pay from a link in bio, and their tickets are sent automatically." },
+      "internalSystem": { "title": "An internal operating system", "description": "For repeated manual work, scattered data, or team workflows that still depend on chat and spreadsheets." },
+      "digitalProduct": { "title": "A digital product from zero", "description": "For an idea, service, or community that needs a clear user flow, core features, and a solid technical foundation." }
+    },
     "services": {
+      "onlineClass": {
+        "basic": { "name": "Basic Class", "fit": "For opening your first online classes.", "features": ["Tutoring website: profile, programmes, teachers, schedule", "Sign-up and student accounts", "Payment by transfer, confirmed by the admin", "Classes with recordings, PDF modules, and live Zoom or Meet links", "Admin panel for classes, students, and payments", "A .com domain and 1 year of maintenance, then IDR 600K a year"] },
+        "complete": { "name": "Complete Class", "fit": "For tutoring centres already running regularly.", "features": ["Everything in Basic Class", "Automatic payment by QRIS, virtual account, and e-wallet", "Practice questions graded automatically", "Learning progress and attendance per student", "Certificates issued automatically when a class ends", "Maintenance from the second year IDR 1.2M"] },
+        "academy": { "name": "Academy", "fit": "For many classes and teachers.", "features": ["Everything in Complete Class", "Timed tryouts with participant rankings", "Downloadable report cards per student", "Coupons, promo prices, and instalments", "Installable on phones like an app", "Maintenance from the second year IDR 1.8M"] }
+      },
+      "onlineShop": {
+        "storefront": { "name": "Storefront", "fit": "So your shop is easy to find and order from on a phone.", "features": ["Catalogue website and domain", "Search products by brand or category", "An order button straight to the shop's WhatsApp", "Google Maps profile tidied up", "First 150 products entered for you"] },
+        "tidyShop": { "name": "Tidy Shop", "fit": "An online storefront, plus a till, stock, and credit book that stay in order.", "features": ["Everything in Storefront", "Till on phone or laptop, with receipts", "Automatic stock and low-stock alerts", "Customer credit book with WhatsApp reminders", "Retail and regular-customer prices", "Up to 400 products entered"] },
+        "merchant": { "name": "Merchant", "fit": "For reaching customers beyond your town.", "features": ["Everything in Tidy Shop", "Delivery orders and shipping status", "WhatsApp promo broadcasts", "Special accounts for regular customers", "Unlimited till use and products"] }
+      },
+      "registration": {
+        "tidy": { "name": "Tidy", "fit": "Replace Linktree and Google Forms with your own website.", "features": ["Website and your own domain", "A page for each event or route", "Schedules with seat quotas", "Sign up for several events at once and invite friends", "Participant data downloadable to Excel"] },
+        "smooth": { "name": "Smooth", "fit": "Registration through check-in runs on its own.", "features": ["Everything in Tidy", "QRIS payment, marked paid automatically", "Tickets, group links, and day-before reminders on WhatsApp", "Schedule changes sent to all participants", "On-site check-in and a team dashboard"] },
+        "grow": { "name": "Grow", "fit": "Everything handled, plus new income beyond your regular events.", "features": ["Everything in Smooth", "Custom request form with automatic price quotes", "English version for foreign participants", "Digital membership card for loyal participants", "Income report per event"] }
+      },
       "businessWebsite": {
-        "landing": { "name": "Landing Page", "fit": "For one product, promotion, or event.", "features": ["One structured long page", "Design that follows the brand identity", "Buttons and a form straight to WhatsApp", "Clean on phone and desktop", "Basic SEO and domain setup"] },
-        "company": { "name": "Company Profile", "fit": "For service businesses that need to look credible.", "features": ["Everything in Landing Page", "Up to 6 pages: home, services, profile, portfolio, contact", "Gallery and testimonials", "Location map and opening hours", "A guide to editing content yourself"] },
-        "catalog": { "name": "Website + Catalogue", "fit": "For travel agencies, shops, or institutions with many packages or products.", "features": ["Everything in Company Profile", "A package or product catalogue with detail pages", "Admin panel to add and edit content", "Blog or articles", "Filters and search"] }
+        "landing": { "name": "Landing Page", "fit": "One page that gets visitors messaging you right away.", "features": ["Your offer explained clearly on one page", "Design that follows your brand colours and logo", "A WhatsApp button in every section, one tap to reach you", "Comfortable on phones, where most customers look", "Easy to find on Google", "A .com domain and 1 year of maintenance"] },
+        "company": { "name": "Company Profile", "fit": "A complete website that makes your business look established and trusted.", "features": ["Everything in Landing Page", "Up to 6 pages: home, services, profile, portfolio, contact", "Gallery and testimonials that reassure new customers", "Location map and opening hours, so people know where to go", "Text and photos you can change yourself"] },
+        "catalog": { "name": "Website + Catalogue", "fit": "Every package or product shown clearly, each with its own detail page.", "features": ["Everything in Company Profile", "A package or product catalogue with a detail page for each", "Admin panel to add new packages without a developer", "Blog or articles that bring visitors from Google", "Filters and search so customers find their choice fast"] }
       },
       "internalSystem": {
-        "starter": { "name": "Starter", "fit": "For the one workflow that takes the most time.", "features": ["One main flow, such as registration, booking, or stock", "Two user roles", "A compact dashboard", "Login and database", "Works on phones (PWA)"] },
-        "business": { "name": "Business", "fit": "For teams running several processes at once.", "features": ["Several connected modules", "Access per role", "Reports and Excel or PDF export", "Notifications and ready-to-send WhatsApp messages", "Handover documents and team training"] },
-        "enterprise": { "name": "Enterprise", "fit": "For many branches, divisions, or large operations.", "features": ["Everything in Business", "Multiple branches or divisions", "Payment and other service integrations", "Audit trail of user activity", "Data migration from old spreadsheets"] }
+        "starter": { "name": "Starter", "fit": "Move the one task that costs you the most time out of chats and spreadsheets.", "features": ["One main flow, such as registration, booking, cashier, or stock", "Separate accounts for the owner and staff", "A dashboard with today's key numbers", "Data kept in order, not buried in group chats", "Works from a phone like an app"] },
+        "business": { "name": "Business", "fit": "One system for several connected parts of your business.", "features": ["Connected modules, from purchasing to reports", "Everyone sees only what they need to work on", "Reports ready to download as Excel or PDF", "Ready-to-send WhatsApp messages for customers or the team", "Handover guide and team training"] },
+        "enterprise": { "name": "Enterprise", "fit": "For large operations with many branches, divisions, and users.", "features": ["Everything in Business", "Many branches or divisions in one system", "Connected to payments and other services", "A record of who changed what, and when", "Your old spreadsheet data moved over"] }
       },
       "digitalProduct": {
-        "mvp": { "name": "MVP", "fit": "For testing an idea with the first users.", "features": ["Product strategy and PRD", "UX/UI design for the core features", "Full-stack web app", "Login and database", "Launch to the first users"] },
-        "growth": { "name": "Growth", "fit": "For a product ready to sell and grow.", "features": ["Everything in MVP", "Payments and subscriptions", "Admin panel and analytics", "AI features where they earn their place", "Iteration after launch"] },
-        "scale": { "name": "Scale", "fit": "For products with many user types and platforms.", "features": ["Everything in Growth", "Web and phone app (PWA)", "Many roles and organisations", "Third-party integrations", "Automated testing and monitoring"] }
+        "mvp": { "name": "MVP", "fit": "Turn an idea into a product your first users can try.", "features": ["The idea sharpened and written up as a PRD together", "Design for the core features", "A web app that actually works, not just a design", "User accounts and database", "Launch to first users to gather feedback"] },
+        "growth": { "name": "Growth", "fit": "A product ready to take payments and keep growing.", "features": ["Everything in MVP", "Automatic payments and subscriptions", "Admin panel with growth numbers that are easy to read", "AI features where they make the product more useful", "Improvements after launch based on user data"] },
+        "scale": { "name": "Scale", "fit": "For products with many user types, organisations, and platforms.", "features": ["Everything in Growth", "Web and phone app (PWA)", "Many roles and organisations in one product", "Connected to third-party services", "Automated testing and monitoring to stay stable"] }
       }
     },
+    "extrasTitle": "Other services",
+    "extrasSubtitle": "Content, online CVs, and design that are often ordered with or apart from a website or system.",
+    "extras": {
+      "videoTrial": { "name": "Educational video · Trial", "note": "3 videos, no monthly commitment" },
+      "videoRoutine": { "name": "Educational video · Routine", "note": "8 videos a month, twice a week" },
+      "videoActive": { "name": "Educational video · Active", "note": "12 videos a month, posting included" },
+      "ugcSingle": { "name": "AI UGC video · Single", "note": "1 testimonial-style promo video" },
+      "ugcPack8": { "name": "AI UGC video · 8 videos", "note": "IDR 250K per video" },
+      "ugcPack10": { "name": "AI UGC video · 10 videos", "note": "IDR 240K per video" },
+      "explainerSingle": { "name": "AI explainer video · Single", "note": "1 video explaining a product or service" },
+      "explainerPack8": { "name": "AI explainer video · 8 videos", "note": "IDR 250K per video" },
+      "explainerPack10": { "name": "AI explainer video · 10 videos", "note": "IDR 240K per video" },
+      "testimonialSite": { "name": "Pilgrim testimonial site", "note": "For Umrah guides and agencies, voice recordings add IDR 200K" },
+      "cvBasic": { "name": "Online CV · Basic", "note": "One page, ATS-friendly PDF CV" },
+      "cvPlus": { "name": "Online CV · Plus", "note": "Adds a works and projects section" },
+      "cvFull": { "name": "Online CV · Complete", "note": "Adds a custom domain for 1 year" },
+      "logo": { "name": "Logo design", "note": "Vector, PNG, and print-ready PDF files" },
+      "poster": { "name": "Poster or cover design", "note": "For social media or print" },
+      "catalogPrint": { "name": "Printed catalogue", "note": "Brochure catalogue up to 16 pages" }
+    },
     "termsTitle": "Pricing terms",
-    "notes": ["Prices above are initial estimates per package. The final figure is given after a free consultation, based on features and scale.", "Packages marked \"starting from\" depend on the number of branches, users, and integrations.", "Domains (about IDR 200K per year) and paid third-party services are billed separately.", "Needs outside the packages can be discussed directly."],
+    "notes": ["Prices above are initial estimates per package. The final figure is given after a free consultation, based on features and scale.", "Payment is 50% upfront and 50% when the website or system goes live.", "You can start with a smaller package and upgrade later by paying the difference.", "All work is done online, with meetings over video call.", "Packages marked \"starting from\" depend on the number of branches, users, and integrations.", "Website packages include a .com domain and 1 year of maintenance. From the second year, maintenance is optional and billed yearly.", "For systems and products, domains (about IDR 200K per year) and paid third-party services are billed separately."],
     "processTitle": "How I work",
     "clientsTitle": "Clients served",
     "sectors": ["Umrah travel agencies", "Islamic education foundations", "Course providers", "Student organizations", "Small businesses and barbershops", "Exporters", "Property developers", "Brands and creative services"],

@@ -5,7 +5,8 @@ import { Container } from "@/components/container";
 import { PrintButton } from "@/components/print-button";
 import { cn } from "@/lib/utils";
 import { getPortfolioStats, getProjectBySlug } from "@/data/projects";
-import { PRICES_VALID_FROM, SERVICES, formatPrice } from "@/data/pricing";
+import Image from "next/image";
+import { EXTRAS, PRICES_VALID_FROM, SERVICES, formatPrice } from "@/data/pricing";
 import { EMAIL_ADDRESS, WHATSAPP_URL, createWhatsAppUrl } from "@/lib/contact";
 
 const PROCESS_KEYS = ["understand", "design", "build", "ship"] as const;
@@ -28,7 +29,6 @@ export default async function ProfilePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("profilePage");
-  const tOffers = await getTranslations("offers");
   const tProcess = await getTranslations("process");
   const stats = getPortfolioStats();
   const sectors = t.raw("sectors") as string[];
@@ -83,6 +83,10 @@ export default async function ProfilePage({
               <dd className="text-right text-foreground">+62 813-1150-6025</dd>
             </div>
             <div className="flex justify-between gap-6 py-2.5">
+              <dt className="text-muted">Email</dt>
+              <dd className="text-right text-foreground">{EMAIL_ADDRESS}</dd>
+            </div>
+            <div className="flex justify-between gap-6 py-2.5">
               <dt className="text-muted">{t("websiteLabel")}</dt>
               <dd className="text-right text-foreground">dardevs.vercel.app</dd>
             </div>
@@ -122,6 +126,21 @@ export default async function ProfilePage({
         </Container>
       </section>
 
+      {/* Process */}
+      <section className="border-t border-border py-12 sm:py-16">
+        <Container className="print-block">
+          <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("processTitle")}</h2>
+          <ol className="print-cols-4 mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_KEYS.map((key) => (
+              <li key={key} className="print-card rounded-2xl bg-surface p-6">
+                <h3 className="font-display text-lg tracking-tight text-foreground">{tProcess(`${key}Title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{tProcess(`${key}Body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       {/* Services and packages */}
       <section className="print-page-break border-t border-border py-12 sm:py-16">
         <Container>
@@ -133,27 +152,12 @@ export default async function ProfilePage({
           <div className="mt-12 space-y-16 sm:mt-14 sm:space-y-20">
             {SERVICES.map((service) => (
               <div key={service.key} className="print-block">
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
-                  <div className="lg:col-span-7">
-                    <h3 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">
-                      {tOffers(`${service.key}.title`)}
-                    </h3>
-                    <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
-                      {tOffers(`${service.key}.description`)}
-                    </p>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted lg:col-span-5 lg:text-right">
-                    <span className="text-foreground">{t("examplesLabel")}: </span>
-                    {service.exampleSlugs.map((slug, i) => (
-                      <span key={slug}>
-                        {i > 0 && ", "}
-                        <Link href={`/work/${slug}`} className="text-foreground underline underline-offset-4 hover:text-accent">
-                          {getProjectBySlug(slug, locale)?.title ?? slug}
-                        </Link>
-                      </span>
-                    ))}
-                  </p>
-                </div>
+                <h3 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">
+                  {t(`serviceIntro.${service.key}.title`)}
+                </h3>
+                <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
+                  {t(`serviceIntro.${service.key}.description`)}
+                </p>
 
                 <div className="print-cols-3 mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
                   {service.tiers.map((tier) => {
@@ -181,7 +185,7 @@ export default async function ProfilePage({
                         <p className="font-display text-3xl tracking-tight text-foreground">
                           {formatPrice(tier.price, locale)}
                         </p>
-                        <ul className="mt-5 space-y-2 border-t border-border pt-5 text-sm leading-relaxed text-foreground/90">
+                        <ul className="mt-5 flex-1 space-y-2 border-t border-border pt-5 text-sm leading-relaxed text-foreground/90">
                           {(t.raw(`${base}.features`) as string[]).map((item) => (
                             <li key={item} className="flex gap-2.5">
                               <span aria-hidden className="text-accent">✓</span>
@@ -189,9 +193,36 @@ export default async function ProfilePage({
                             </li>
                           ))}
                         </ul>
+                        {tier.examples.length > 0 && (
+                          <p className="mt-6 text-xs text-muted">{t("examplesLabel")}</p>
+                        )}
+                        <ul className="mt-2 grid grid-cols-2 gap-2">
+                          {(tier.examples as readonly string[]).map((slug) => {
+                            const project = getProjectBySlug(slug, locale);
+                            if (!project) return null;
+                            return (
+                              <li key={slug}>
+                                <Link href={`/work/${slug}`} className="group block">
+                                  <div className="relative aspect-video overflow-hidden rounded-lg bg-surface-2">
+                                    {project.cover && (
+                                      <Image
+                                        src={project.cover}
+                                        alt={`${project.title} preview`}
+                                        fill
+                                        sizes="(max-width: 768px) 45vw, 15vw"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                      />
+                                    )}
+                                  </div>
+                                  <p className="mt-1.5 truncate text-xs text-foreground group-hover:text-accent">{project.title}</p>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
                         <a
                           href={createWhatsAppUrl(
-                            t("waMessage", { tier: t(`${base}.name`), service: tOffers(`${service.key}.title`) })
+                            t("waMessage", { tier: t(`${base}.name`), service: t(`serviceIntro.${service.key}.title`) })
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -214,31 +245,44 @@ export default async function ProfilePage({
         </Container>
       </section>
 
-      {/* Terms, process, contact */}
+      {/* Other services */}
       <section className="print-page-break border-t border-border py-12 sm:py-16">
+        <Container className="print-block">
+          <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("extrasTitle")}</h2>
+          <p className="mt-3 max-w-2xl text-muted">{t("extrasSubtitle")}</p>
+          <ul className="print-cols-3 mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {EXTRAS.map((extra) => (
+              <li key={extra.key} className="flex items-start justify-between gap-4 rounded-xl bg-surface px-5 py-4">
+                <div>
+                  <p className="text-sm text-foreground">{t(`extras.${extra.key}.name`)}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{t(`extras.${extra.key}.note`)}</p>
+                </div>
+                <p className="shrink-0 text-right font-display text-lg tracking-tight text-foreground">
+                  {"startingAt" in extra && extra.startingAt && (
+                    <span className="block text-xs font-normal text-muted">{t("startingFrom")}</span>
+                  )}
+                  {formatPrice(extra.price, locale)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Terms, process, contact */}
+      <section className="border-t border-border py-12 sm:py-16">
         <Container className="space-y-14">
           <div className="print-block">
             <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("termsTitle")}</h2>
-            <ul className="mt-5 grid grid-cols-1 gap-3 text-sm leading-relaxed text-muted md:grid-cols-2">
+            <ul className="print-cols-2 mt-5 grid grid-cols-1 gap-3 text-sm leading-relaxed text-muted md:grid-cols-2">
               {notes.map((note) => (
                 <li key={note} className="rounded-xl bg-surface px-5 py-4">{note}</li>
               ))}
             </ul>
           </div>
 
-          <div className="print-block">
-            <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("processTitle")}</h2>
-            <ol className="print-cols-4 mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PROCESS_KEYS.map((key) => (
-                <li key={key} className="print-card rounded-2xl bg-surface p-6">
-                  <h3 className="font-display text-lg tracking-tight text-foreground">{tProcess(`${key}Title`)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{tProcess(`${key}Body`)}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="print-block">
+          {/* The cover card already carries these contacts in print. */}
+          <div className="no-print">
             <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("contactTitle")}</h2>
             <dl className="mt-6 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
               <div className="rounded-xl bg-surface px-5 py-4">

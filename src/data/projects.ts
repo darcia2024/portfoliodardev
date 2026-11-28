@@ -1065,6 +1065,54 @@ const projects: Project[] = [
     technicalBuild:
       "A lightweight static site with a browser-side encryption tool for the book file and a small database for access codes and sales.",
   },
+  {
+    title: "Babas Hasan Pilgrim Testimonials",
+    slug: "babas-hasan",
+    shortDescription:
+      "A testimonial site for an Umrah guide, where pilgrims write and record their impressions after coming home.",
+    summary:
+      "A one-page site for Ustad Nasrudin Babas Hasan, Lc., a muthowif (Umrah and Hajj guide): field photos, video testimonials recorded on the day of return, written reviews grouped by partner travel agency, and a direct WhatsApp contact.",
+    category: ["Travel", "Client Work"],
+    type: "Landing Page / Testimonial Site",
+    status: "production",
+    confidence: "verified",
+    featured: false,
+    role: ["UI/UX", "Full-Stack Development"],
+    year: "2026",
+    liveUrl: "https://babashasan.vercel.app",
+    brandColor: "#1f3a5f",
+    cover: "/babas-hasan-cover-v1.png",
+    gallery: ["/babas-hasan-gallery-1.webp", "/babas-hasan-gallery-2.webp"],
+    problem:
+      "A guide's reputation lives in WhatsApp groups that disappear after each trip, so new pilgrims and travel agencies cannot see what past groups said.",
+    solution:
+      "Pilgrims leave their own written testimonial and photos, which appear on the page right away; video testimonials play in a carousel; reviews can be filtered by partner travel agency and shared to WhatsApp.",
+    technicalBuild: "A lightweight one-page site with a submission form and a small database for testimonials, deployed on Vercel.",
+  },
+  {
+    title: "Skolahin",
+    slug: "skolahin",
+    shortDescription:
+      "A pre-seed pitch site for a platform that makes finding a school as easy as booking a hotel.",
+    summary:
+      "A one-page investor site for Skolahin, a school directory for parents combined with websites and admissions for schools, presenting the market, the product, and a pre-seed funding round.",
+    category: ["Product", "Education"],
+    type: "Landing Page / Startup Pitch",
+    status: "production",
+    confidence: "verified",
+    featured: false,
+    role: ["Product Strategy", "UI/UX", "Full-Stack Development"],
+    year: "2026",
+    liveUrl: "https://skolahin.vercel.app",
+    brandColor: "#5f8f74",
+    cover: "/skolahin-cover-v1.png",
+    gallery: ["/skolahin-gallery-1.webp", "/skolahin-gallery-2.webp", "/skolahin-gallery-3.webp"],
+    problem:
+      "Parents still compare private schools from brochures and word of mouth, and an early-stage idea has to explain that market to investors in a few minutes.",
+    solution:
+      "A single scrolling page that moves from the product promise to the size of the private school market, the product (a parent directory, school websites, an admissions engine, and an AI co-pilot), and the funding terms, with a button to book a meeting.",
+    technicalBuild: "A one-page site with interactive product previews, deployed on Vercel.",
+  },
 ];
 
 /** Merges in the Indonesian translation overlay when locale is "id"; falls back to English for any untranslated field. */

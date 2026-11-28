@@ -81,6 +81,9 @@ body {
   html {
     font-size: 10.5px;
   }
+  .print-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
   .print-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }

@@ -234,9 +234,9 @@
     "statDeliveries": "Diserahkan ke klien",
     "statDisciplines": "Bidang dikerjakan",
     "pricingTitle": "Layanan & harga",
-    "pricingSubtitle": "Tiga jenis pekerjaan yang paling sering diminta. Harga di bawah adalah titik awal; angka final menyesuaikan fitur dan skala setelah konsultasi.",
+    "pricingSubtitle": "Enam layanan dengan tiga pilihan paket masing-masing. Harga di bawah adalah titik awal; angka final menyesuaikan fitur dan skala setelah konsultasi.",
     "startingFrom": "Mulai dari",
-    "recommended": "Rekomendasi",
+    "recommended": "Paling pas",
     "examplesLabel": "Contoh proyek",
     "askThisPackage": "Tanya paket ini",
     "waMessage": "Halo Daru, saya tertarik dengan paket {tier} untuk layanan {service}. Bisa minta penawaran?",
@@ -245,25 +245,68 @@
     "basedLabel": "Basis",
     "basedValue": "Indonesia & Kairo, Mesir",
     "validLabel": "Harga berlaku",
+    "serviceIntro": {
+      "businessWebsite": { "title": "Website bisnis yang meyakinkan", "description": "Untuk bisnis atau layanan yang butuh kejelasan penawaran, identitas visual yang rapi, dan jalur inquiry yang mudah." },
+      "onlineClass": { "title": "Website kelas online", "description": "Untuk bimbel dan lembaga belajar. Murid daftar, bayar, nonton rekaman, latihan, dan dapat sertifikat di website sendiri." },
+      "onlineShop": { "title": "Toko digital", "description": "Untuk toko dan usaha. Katalog yang gampang dicari pembeli, pesanan masuk ke WhatsApp, kasir dan stok di satu tempat." },
+      "registration": { "title": "Sistem pendaftaran dan tiket", "description": "Untuk tur, event, dan komunitas. Peserta daftar dan bayar dari link di bio, tiketnya terkirim otomatis." },
+      "internalSystem": { "title": "Sistem operasional internal", "description": "Untuk pekerjaan manual yang berulang, data yang tersebar, atau workflow tim yang masih bergantung pada chat dan spreadsheet." },
+      "digitalProduct": { "title": "Produk digital dari nol", "description": "Untuk ide, layanan, atau komunitas yang perlu diubah menjadi produk dengan alur pengguna, fitur inti, dan fondasi teknis yang jelas." }
+    },
     "services": {
+      "onlineClass": {
+        "basic": { "name": "Kelas Dasar", "fit": "Untuk mulai membuka kelas online.", "features": ["Website bimbel: profil, program, pengajar, jadwal", "Pendaftaran dan akun murid", "Bayar lewat transfer, admin konfirmasi", "Kelas berisi rekaman, modul PDF, dan link live Zoom atau Meet", "Panel admin untuk kelas, murid, dan pembayaran", "Domain .com dan perawatan 1 tahun, tahun berikutnya Rp600 rb"] },
+        "complete": { "name": "Kelas Lengkap", "fit": "Untuk bimbel yang sudah berjalan rutin.", "features": ["Semua isi Kelas Dasar", "Bayar otomatis lewat QRIS, virtual account, dan e-wallet", "Latihan soal dinilai otomatis", "Progres belajar dan absensi per murid", "Sertifikat PDF terbit sendiri saat kelas selesai", "Perawatan tahun berikutnya Rp1,2 jt"] },
+        "academy": { "name": "Akademi", "fit": "Untuk banyak kelas dan pengajar.", "features": ["Semua isi Kelas Lengkap", "Tryout berwaktu dengan peringkat peserta", "Rapor nilai per murid yang bisa diunduh", "Kupon, harga promo, dan cicilan pembayaran", "Bisa dipasang di HP seperti aplikasi", "Perawatan tahun berikutnya Rp1,8 jt"] }
+      },
+      "onlineShop": {
+        "storefront": { "name": "Etalase", "fit": "Supaya toko gampang dicari dan dipesan dari HP.", "features": ["Website katalog dan domain", "Cari produk per merek atau kategori", "Tombol pesan langsung ke WhatsApp toko", "Profil Google Maps dirapikan", "Input 150 produk pertama"] },
+        "tidyShop": { "name": "Toko Rapi", "fit": "Etalase online, plus kasir, stok, dan bon yang beres.", "features": ["Semua isi Etalase", "Kasir di HP atau laptop, lengkap dengan nota", "Stok otomatis dan peringatan saat hampir habis", "Buku bon dan pengingat lewat WhatsApp", "Harga eceran dan harga langganan", "Input sampai 400 produk"] },
+        "merchant": { "name": "Juragan", "fit": "Untuk menjangkau pelanggan di luar kota.", "features": ["Semua isi Toko Rapi", "Pesan antar dan status pengiriman", "Broadcast promo lewat WhatsApp", "Akun khusus pelanggan langganan", "Kasir dan produk tanpa batas"] }
+      },
+      "registration": {
+        "tidy": { "name": "Rapi", "fit": "Ganti Linktree dan Google Form dengan website sendiri.", "features": ["Website dan domain sendiri", "Halaman untuk setiap acara atau rute", "Jadwal dengan kuota kursi", "Form daftar beberapa acara sekaligus dan ajak teman", "Data peserta bisa diunduh ke Excel"] },
+        "smooth": { "name": "Lancar", "fit": "Pendaftaran sampai check-in berjalan sendiri.", "features": ["Semua isi Rapi", "Bayar lewat QRIS, lunas tercatat otomatis", "Tiket, link grup, dan pengingat H-1 lewat WhatsApp", "Kabar perubahan jadwal ke semua peserta", "Check-in di lokasi dan dasbor tim"] },
+        "grow": { "name": "Tumbuh", "fit": "Semua beres, plus pemasukan baru di luar acara rutin.", "features": ["Semua isi Lancar", "Form pesanan khusus dengan penawaran harga otomatis", "Versi bahasa Inggris untuk peserta asing", "Kartu member digital untuk peserta setia", "Laporan pemasukan per acara"] }
+      },
       "businessWebsite": {
-        "landing": { "name": "Landing Page", "fit": "Untuk satu produk, promo, atau acara.", "features": ["Satu halaman panjang yang terstruktur", "Desain sesuai identitas brand", "Tombol dan formulir langsung ke WhatsApp", "Tampil rapi di HP dan desktop", "SEO dasar dan pemasangan domain"] },
-        "company": { "name": "Company Profile", "fit": "Untuk bisnis jasa yang perlu tampil kredibel.", "features": ["Semua isi paket Landing Page", "Sampai 6 halaman: beranda, layanan, profil, portofolio, kontak", "Galeri dan testimoni", "Peta lokasi dan jam operasional", "Panduan mengubah konten sendiri"] },
-        "catalog": { "name": "Website + Katalog", "fit": "Untuk travel, toko, atau lembaga dengan banyak paket dan produk.", "features": ["Semua isi paket Company Profile", "Katalog paket atau produk dengan halaman detail", "Panel admin untuk menambah dan mengubah isi", "Blog atau artikel", "Filter dan pencarian"] }
+        "landing": { "name": "Landing Page", "fit": "Satu halaman yang membuat pengunjung langsung chat Anda.", "features": ["Penawaran Anda dijelaskan runtut dalam satu halaman", "Tampilan mengikuti warna dan logo brand", "Tombol WhatsApp di setiap bagian, calon pelanggan tinggal klik", "Nyaman dibuka di HP, tempat kebanyakan pelanggan melihat", "Mudah ditemukan di Google", "Domain .com dan perawatan 1 tahun"] },
+        "company": { "name": "Company Profile", "fit": "Website lengkap yang membuat bisnis Anda terlihat resmi dan dipercaya.", "features": ["Semua isi paket Landing Page", "Sampai 6 halaman: beranda, layanan, profil, portofolio, kontak", "Galeri dan testimoni yang meyakinkan calon pelanggan", "Peta lokasi dan jam operasional, jadi orang tahu harus ke mana", "Teks dan foto bisa Anda ubah sendiri"] },
+        "catalog": { "name": "Website + Katalog", "fit": "Semua paket atau produk tampil rapi, lengkap dengan halaman detailnya.", "features": ["Semua isi paket Company Profile", "Katalog paket atau produk, masing-masing dengan halaman detail", "Panel admin untuk menambah paket baru tanpa bantuan developer", "Blog atau artikel yang mendatangkan pengunjung dari Google", "Filter dan pencarian supaya pelanggan cepat menemukan pilihannya"] }
       },
       "internalSystem": {
-        "starter": { "name": "Starter", "fit": "Untuk satu alur kerja yang paling menyita waktu.", "features": ["Satu alur utama, misalnya pendaftaran, booking, atau stok", "Dua peran pengguna", "Dashboard ringkas", "Login dan database", "Bisa dipakai di HP (PWA)"] },
-        "business": { "name": "Bisnis", "fit": "Untuk tim yang menjalankan beberapa proses sekaligus.", "features": ["Beberapa modul yang saling terhubung", "Hak akses per peran", "Laporan dan ekspor Excel atau PDF", "Notifikasi dan pesan WhatsApp siap kirim", "Dokumen serah terima dan pelatihan tim"] },
-        "enterprise": { "name": "Enterprise", "fit": "Untuk banyak cabang, divisi, atau operasional yang sudah besar.", "features": ["Semua isi paket Bisnis", "Multi cabang atau divisi", "Integrasi pembayaran dan layanan lain", "Jejak audit aktivitas pengguna", "Migrasi data dari spreadsheet lama"] }
+        "starter": { "name": "Starter", "fit": "Pindahkan satu pekerjaan yang paling repot dari chat dan Excel ke satu sistem.", "features": ["Satu alur utama, misalnya pendaftaran, booking, kasir, atau stok", "Akun terpisah untuk pemilik dan staf", "Dashboard yang menunjukkan angka penting hari ini", "Data tersimpan rapi, tidak tenggelam di grup chat", "Bisa dipakai dari HP seperti aplikasi"] },
+        "business": { "name": "Bisnis", "fit": "Satu sistem untuk beberapa bagian bisnis yang saling terhubung.", "features": ["Beberapa modul yang saling terhubung, dari pembelian sampai laporan", "Setiap orang hanya melihat yang perlu ia kerjakan", "Laporan siap unduh dalam Excel atau PDF", "Pesan WhatsApp siap kirim untuk pelanggan atau tim", "Panduan serah terima dan pelatihan untuk tim"] },
+        "enterprise": { "name": "Enterprise", "fit": "Untuk operasional besar dengan banyak cabang, divisi, dan pengguna.", "features": ["Semua isi paket Bisnis", "Banyak cabang atau divisi dalam satu sistem", "Terhubung ke pembayaran dan layanan lain", "Tercatat siapa mengubah apa, dan kapan", "Data lama dari spreadsheet ikut dipindahkan"] }
       },
       "digitalProduct": {
-        "mvp": { "name": "MVP", "fit": "Untuk menguji ide dengan pengguna pertama.", "features": ["Strategi produk dan PRD", "Desain UX/UI untuk fitur inti", "Aplikasi web full-stack", "Login dan database", "Rilis ke pengguna pertama"] },
-        "growth": { "name": "Growth", "fit": "Untuk produk yang siap dijual dan dikembangkan.", "features": ["Semua isi paket MVP", "Pembayaran dan langganan", "Panel admin dan analitik", "Fitur AI bila memang dibutuhkan", "Penyempurnaan setelah rilis"] },
-        "scale": { "name": "Scale", "fit": "Untuk produk dengan banyak jenis pengguna dan platform.", "features": ["Semua isi paket Growth", "Web dan aplikasi HP (PWA)", "Banyak peran dan organisasi", "Integrasi layanan pihak ketiga", "Pengujian otomatis dan pemantauan"] }
+        "mvp": { "name": "MVP", "fit": "Ubah ide jadi produk yang bisa langsung dicoba pengguna pertama.", "features": ["Ide dipertajam dan ditulis jadi PRD bersama", "Desain tampilan untuk fitur inti", "Aplikasi web yang benar-benar jalan, bukan sekadar desain", "Akun pengguna dan database", "Rilis ke pengguna pertama untuk mengumpulkan masukan"] },
+        "growth": { "name": "Growth", "fit": "Produk yang siap menerima pembayaran dan terus bertumbuh.", "features": ["Semua isi paket MVP", "Pembayaran dan langganan otomatis", "Panel admin dengan angka pertumbuhan yang mudah dibaca", "Fitur AI bila memang membuat produk lebih berguna", "Penyempurnaan setelah rilis berdasarkan data pengguna"] },
+        "scale": { "name": "Scale", "fit": "Untuk produk dengan banyak jenis pengguna, organisasi, dan platform.", "features": ["Semua isi paket Growth", "Web dan aplikasi HP (PWA)", "Banyak peran dan organisasi dalam satu produk", "Terhubung ke layanan pihak ketiga", "Pengujian otomatis dan pemantauan supaya tetap stabil"] }
       }
     },
+    "extrasTitle": "Layanan lain",
+    "extrasSubtitle": "Konten, CV online, dan desain yang sering diminta bersama atau terpisah dari pembuatan website dan sistem.",
+    "extras": {
+      "videoTrial": { "name": "Video edukasi · Perkenalan", "note": "3 video, tanpa ikatan bulanan" },
+      "videoRoutine": { "name": "Video edukasi · Rutin", "note": "8 video per bulan, 2× seminggu" },
+      "videoActive": { "name": "Video edukasi · Aktif", "note": "12 video per bulan, termasuk posting" },
+      "ugcSingle": { "name": "Video AI UGC · Satuan", "note": "1 video promosi gaya testimoni" },
+      "ugcPack8": { "name": "Video AI UGC · 8 video", "note": "Rp250 rb per video" },
+      "ugcPack10": { "name": "Video AI UGC · 10 video", "note": "Rp240 rb per video" },
+      "explainerSingle": { "name": "Video AI Explainer · Satuan", "note": "1 video penjelasan produk atau layanan" },
+      "explainerPack8": { "name": "Video AI Explainer · 8 video", "note": "Rp250 rb per video" },
+      "explainerPack10": { "name": "Video AI Explainer · 10 video", "note": "Rp240 rb per video" },
+      "testimonialSite": { "name": "Web testimoni jamaah", "note": "Untuk muthowif dan travel umrah, tambah rekam suara Rp200 rb" },
+      "cvBasic": { "name": "CV online · Rapi", "note": "1 halaman, CV PDF ramah ATS" },
+      "cvPlus": { "name": "CV online · Pas", "note": "Ditambah bagian karya dan proyek" },
+      "cvFull": { "name": "CV online · Lengkap", "note": "Ditambah domain sendiri 1 tahun" },
+      "logo": { "name": "Desain logo", "note": "File vektor, PNG, dan PDF siap cetak" },
+      "poster": { "name": "Desain poster atau cover", "note": "Untuk media sosial atau cetak" },
+      "catalogPrint": { "name": "Katalog cetak", "note": "Brosur katalog hingga 16 halaman" }
+    },
     "termsTitle": "Ketentuan harga",
-    "notes": ["Harga di atas adalah perkiraan awal per paket. Angka final diberikan setelah konsultasi gratis, sesuai fitur dan skala.", "Paket bertanda \"mulai dari\" menyesuaikan jumlah cabang, pengguna, dan integrasi.", "Domain (sekitar Rp200 rb per tahun) dan layanan pihak ketiga berbayar dibayar terpisah.", "Kebutuhan di luar paket bisa dibicarakan langsung."],
+    "notes": ["Harga di atas adalah perkiraan awal per paket. Angka final diberikan setelah konsultasi gratis, sesuai fitur dan skala.", "Pembayaran 50% di awal dan 50% saat website atau sistem tayang.", "Bisa mulai dari paket kecil, lalu naik paket dengan membayar selisihnya.", "Semua dikerjakan online, rapat lewat video call.", "Paket bertanda \"mulai dari\" menyesuaikan jumlah cabang, pengguna, dan integrasi.", "Paket website sudah termasuk domain .com dan perawatan 1 tahun. Mulai tahun kedua, perawatan bersifat opsional dan dibayar per tahun.", "Untuk sistem dan produk, domain (sekitar Rp200 rb per tahun) dan layanan pihak ketiga berbayar dibayar terpisah."],
     "processTitle": "Cara kerja",
     "clientsTitle": "Klien yang pernah ditangani",
     "sectors": ["Travel umrah", "Yayasan pendidikan Islam", "Lembaga kursus", "Organisasi mahasiswa", "UMKM dan barbershop", "Eksportir", "Pengembang properti", "Brand dan jasa kreatif"],
