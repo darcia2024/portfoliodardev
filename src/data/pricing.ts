@@ -26,16 +26,16 @@ export const SERVICES = [
   {
     key: "onlineShop",
     tiers: [
-      { key: "storefront", price: 5_000_000, examples: ["jembar-diesel"] },
-      { key: "tidyShop", price: 7_500_000, recommended: true, examples: ["jembar-diesel", "kael"] },
-      { key: "merchant", price: 10_000_000, examples: ["jembar-diesel"] },
+      { key: "storefront", price: 5_000_000, examples: ["nemsyi"] },
+      { key: "tidyShop", price: 7_500_000, recommended: true, examples: ["jembar-diesel"] },
+      { key: "merchant", price: 10_000_000, examples: ["kael"] },
     ],
   },
   {
     key: "registration",
     tiers: [
-      { key: "tidy", price: 3_500_000, examples: ["stroll-around"] },
-      { key: "smooth", price: 6_500_000, examples: ["stroll-around"] },
+      { key: "tidy", price: 3_500_000, examples: ["temantiket"] },
+      { key: "smooth", price: 6_500_000, examples: ["igh-tour"] },
       { key: "grow", price: 9_500_000, recommended: true, examples: ["stroll-around"] },
     ],
   },
@@ -50,9 +50,9 @@ export const SERVICES = [
   {
     key: "digitalProduct",
     tiers: [
-      { key: "mvp", price: 7_000_000, examples: ["perisa-azhariyah", "talqeeh"] },
-      { key: "growth", price: 12_000_000, recommended: true, examples: ["markaz-fiqih", "kelas-aigypt"] },
-      { key: "scale", price: 25_000_000, startingAt: true, examples: ["aina", "umrahme"] },
+      { key: "mvp", price: 7_000_000, examples: ["talqeeh"] },
+      { key: "growth", price: 12_000_000, recommended: true, examples: ["aina"] },
+      { key: "scale", price: 25_000_000, startingAt: true, examples: ["umrahme"] },
     ],
   },
 ] as const;
