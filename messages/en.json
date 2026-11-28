@@ -241,9 +241,9 @@
     },
     "services": {
       "onlineClass": {
-        "basic": { "name": "Basic Class", "fit": "For opening your first online classes.", "features": ["Tutoring website: profile, programmes, teachers, schedule", "Sign-up and student accounts", "Payment by transfer, confirmed by the admin", "Classes with recordings, PDF modules, and live Zoom or Meet links", "Admin panel for classes, students, and payments", "A .com domain and 1 year of maintenance, then IDR 600K a year"] },
-        "complete": { "name": "Complete Class", "fit": "For tutoring centres already running regularly.", "features": ["Everything in Basic Class", "Automatic payment by QRIS, virtual account, and e-wallet", "Practice questions graded automatically", "Learning progress and attendance per student", "Certificates issued automatically when a class ends", "Maintenance from the second year IDR 1.2M"] },
-        "academy": { "name": "Academy", "fit": "For many classes and teachers.", "features": ["Everything in Complete Class", "Timed tryouts with participant rankings", "Downloadable report cards per student", "Coupons, promo prices, and instalments", "Installable on phones like an app", "Maintenance from the second year IDR 1.8M"] }
+        "basic": { "name": "Basic Class", "fit": "For opening your first online classes.", "features": ["Tutoring website: profile, programmes, teachers, schedule", "Sign-up and student accounts", "Payment by transfer, confirmed by the admin", "Classes with recordings, PDF modules, and live Zoom or Meet links", "Admin panel for classes, students, and payments", "A .com domain and 1 year of maintenance, then $40 a year"] },
+        "complete": { "name": "Complete Class", "fit": "For tutoring centres already running regularly.", "features": ["Everything in Basic Class", "Automatic payment by QRIS, virtual account, and e-wallet", "Practice questions graded automatically", "Learning progress and attendance per student", "Certificates issued automatically when a class ends", "Maintenance from the second year $75"] },
+        "academy": { "name": "Academy", "fit": "For many classes and teachers.", "features": ["Everything in Complete Class", "Timed tryouts with participant rankings", "Downloadable report cards per student", "Coupons, promo prices, and instalments", "Installable on phones like an app", "Maintenance from the second year $110"] }
       },
       "onlineShop": {
         "storefront": { "name": "Storefront", "fit": "So your shop is easy to find and order from on a phone.", "features": ["Catalogue website and domain", "Search products by brand or category", "An order button straight to the shop's WhatsApp", "Google Maps profile tidied up", "First 150 products entered for you"] },
@@ -287,11 +287,11 @@
     },
     "extras": {
       "ugcSingle": { "name": "Single", "note": "1 video" },
-      "ugcPack8": { "name": "8 videos", "note": "IDR 250K per video" },
-      "ugcPack10": { "name": "10 videos", "note": "IDR 240K per video" },
+      "ugcPack8": { "name": "8 videos", "note": "About $16 per video" },
+      "ugcPack10": { "name": "10 videos", "note": "$15 per video" },
       "explainerSingle": { "name": "Single", "note": "1 video" },
-      "explainerPack8": { "name": "8 videos", "note": "IDR 250K per video" },
-      "explainerPack10": { "name": "10 videos", "note": "IDR 240K per video" },
+      "explainerPack8": { "name": "8 videos", "note": "About $16 per video" },
+      "explainerPack10": { "name": "10 videos", "note": "$15 per video" },
       "cvBasic": { "name": "Basic", "note": "One page, ATS-friendly PDF CV" },
       "cvPlus": { "name": "Plus", "note": "Adds a works and projects section" },
       "cvFull": { "name": "Complete", "note": "Adds a custom domain for 1 year" },
@@ -302,7 +302,7 @@
       "catalogPrint": { "name": "Printed catalogue", "note": "Brochure catalogue up to 16 pages" }
     },
     "termsTitle": "Pricing terms",
-    "notes": ["Prices above are initial estimates per package. The final figure is given after a free consultation, based on features and scale.", "Payment is 50% upfront and 50% when the website or system goes live.", "You can start with a smaller package and upgrade later by paying the difference.", "All work is done online, with meetings over video call.", "Packages marked \"starting from\" depend on the number of branches, users, and integrations.", "Website packages include a .com domain and 1 year of maintenance. From the second year, maintenance is optional and billed yearly.", "For systems and products, domains (about IDR 200K per year) and paid third-party services are billed separately."],
+    "notes": ["Prices are shown in US dollars, converted from rupiah at about IDR 16,000 per dollar. Clients in Indonesia are invoiced in rupiah.", "Prices above are initial estimates per package. The final figure is given after a free consultation, based on features and scale.", "Payment is 50% upfront and 50% when the website or system goes live.", "You can start with a smaller package and upgrade later by paying the difference.", "All work is done online, with meetings over video call.", "Packages marked \"starting from\" depend on the number of branches, users, and integrations.", "Website packages include a .com domain and 1 year of maintenance. From the second year, maintenance is optional and billed yearly.", "For systems and products, domains (about $13 per year) and paid third-party services are billed separately."],
     "processTitle": "How I work",
     "clientsTitle": "Clients served",
     "sectors": ["Umrah travel agencies", "Islamic education foundations", "Course providers", "Student organizations", "Small businesses and barbershops", "Exporters", "Property developers", "Brands and creative services"],
@@ -344,7 +344,7 @@
     "timelineLabel": "Start or launch target",
     "timelineOptions": [{"value": "soon", "label": "As soon as possible"}, {"value": "one-month", "label": "Within 1 month"}, {"value": "two-to-three-months", "label": "Within 2-3 months"}, {"value": "flexible", "label": "Flexible"}],
     "budgetLabel": "Budget range (optional)",
-    "budgetOptions": [{"value": "under-10", "label": "Under IDR 10 million"}, {"value": "10-25", "label": "IDR 10-25 million"}, {"value": "25-50", "label": "IDR 25-50 million"}, {"value": "over-50", "label": "Over IDR 50 million"}, {"value": "discuss", "label": "Not set yet"}],
+    "budgetOptions": [{"value": "under-10", "label": "Under $600"}, {"value": "10-25", "label": "$600-1,500"}, {"value": "25-50", "label": "$1,500-3,000"}, {"value": "over-50", "label": "Over $3,000"}, {"value": "discuss", "label": "Not set yet"}],
     "budgetFallback": "Not set yet",
     "needLabel": "Main problem or goal",
     "needPlaceholder": "For example: we need to organize a booking process that is still scattered across WhatsApp.",

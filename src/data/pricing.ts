@@ -107,14 +107,25 @@ export const EXTRA_GROUPS = [
   },
 ] as const;
 
-/** "Rp1,5 jt" / "Rp750 rb" in Indonesian, "IDR 1.5M" / "IDR 750K" in English. */
+/**
+ * Rupiah per US dollar used for the English price list. Prices are set in
+ * rupiah; change this one number when the rate moves. The fixed dollar
+ * figures in messages/en.json (maintenance, per-video notes, domain, budget
+ * ranges) were worked out with this rate and must be updated with it.
+ */
+export const IDR_PER_USD = 16_000;
+
+/** Converts rupiah to a round dollar figure: to $5 below $100, $10 below $1,000, $50 above. */
+export function toUsd(amount: number) {
+  const usd = amount / IDR_PER_USD;
+  const step = usd < 100 ? 5 : usd < 1_000 ? 10 : 50;
+  return Math.max(step, Math.round(usd / step) * step);
+}
+
+/** "Rp1,5 jt" / "Rp750 rb" in Indonesian, "$95" / "$1,550" in English. */
 export function formatPrice(amount: number, locale: string) {
-  if (amount < 1_000_000) {
-    const thousands = Math.round(amount / 1_000);
-    return locale === "id" ? `Rp${thousands} rb` : `IDR ${thousands}K`;
-  }
+  if (locale !== "id") return `$${toUsd(amount).toLocaleString("en-US")}`;
+  if (amount < 1_000_000) return `Rp${Math.round(amount / 1_000)} rb`;
   const millions = amount / 1_000_000;
-  return locale === "id"
-    ? `Rp${millions.toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`
-    : `IDR ${millions.toLocaleString("en-US", { maximumFractionDigits: 1 })}M`;
+  return `Rp${millions.toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
 }
