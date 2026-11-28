@@ -8,3 +8,6 @@ export function createWhatsAppUrl(message: string) {
 }
 
 export const EMAIL_ADDRESS = "daru.fahma@gmail.com";
+
+/** The same number as in createWhatsAppUrl, written the way clients type it. */
+export const WHATSAPP_DISPLAY = "0813-1150-6025";

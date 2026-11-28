@@ -21,7 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { EXTRA_GROUPS, PRICES_VALID_FROM, SERVICES, formatPrice } from "@/data/pricing";
-import { EMAIL_ADDRESS, WHATSAPP_URL, createWhatsAppUrl } from "@/lib/contact";
+import { EMAIL_ADDRESS, WHATSAPP_DISPLAY, WHATSAPP_URL, createWhatsAppUrl } from "@/lib/contact";
 
 const PROCESS_KEYS = ["understand", "design", "build", "ship"] as const;
 
@@ -117,7 +117,7 @@ export default async function ProfilePage({
           <dl className="rounded-2xl bg-surface px-5 py-3 text-[13px] sm:p-7 sm:text-sm lg:col-span-5">
             {[
               ...factRows,
-              ["WhatsApp", "+62 813-1150-6025"],
+              ["WhatsApp", WHATSAPP_DISPLAY],
               ["Email", EMAIL_ADDRESS],
               [t("websiteLabel"), "dardevs.vercel.app"],
             ].map(([label, value]) => (
@@ -387,7 +387,7 @@ export default async function ProfilePage({
             <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:mt-6 sm:grid-cols-3 sm:gap-3">
               <div className="rounded-xl bg-surface px-5 py-4">
                 <dt className="text-muted">WhatsApp</dt>
-                <dd className="mt-1"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">+62 813-1150-6025</a></dd>
+                <dd className="mt-1"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">{WHATSAPP_DISPLAY}</a></dd>
               </div>
               <div className="rounded-xl bg-surface px-5 py-4">
                 <dt className="text-muted">Email</dt>

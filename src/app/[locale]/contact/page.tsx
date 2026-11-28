@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/container";
 import { MailIcon, WhatsAppIcon } from "@/components/contact-icons";
 import { ProjectBriefForm } from "@/components/project-brief-form";
-import { EMAIL_ADDRESS, WHATSAPP_URL } from "@/lib/contact";
+import { EMAIL_ADDRESS, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 
 export async function generateMetadata({
   params,
@@ -30,7 +30,7 @@ export default async function ContactPage({
   const CHANNELS = [
     {
       label: t("whatsappLabel"),
-      value: "+62 813-111-506-025",
+      value: WHATSAPP_DISPLAY,
       href: WHATSAPP_URL,
       icon: <WhatsAppIcon className="h-5 w-5" />,
     },
