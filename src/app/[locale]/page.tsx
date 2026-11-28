@@ -6,7 +6,9 @@ import { CapabilityIcon } from "@/components/capability-icon";
 import { Reveal, StaggerReveal } from "@/components/reveal";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { AinaSpotlight } from "@/components/aina-spotlight";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { WhatsAppIcon } from "@/components/contact-icons";
+import { WHATSAPP_URL, createWhatsAppUrl } from "@/lib/contact";
+import { SERVICES, formatPrice } from "@/data/pricing";
 import {
   getAllProjects,
   getPortfolioStats,
@@ -91,18 +93,21 @@ export default async function Home({
   const aina = allProjects.filter((p) => p.slug === "aina");
   const allWork = [...aina, ...featured, ...showcase, ...rest];
   const stats = getPortfolioStats();
+  const startingPrice = Math.min(
+    ...SERVICES.flatMap((service) => service.tiers.map((tier) => tier.price))
+  );
 
   return (
     <>
       {/* Hero */}
       <section className="border-b border-border">
-        <Container className="grid grid-cols-1 gap-10 py-10 sm:py-14 lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-16">
-          <div className="lg:col-span-8 lg:pb-4">
+        <Container className="grid grid-cols-1 gap-10 pb-10 pt-7 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
+          <div className="lg:col-span-8">
           <Reveal>
             <p className="kicker">{t("eyebrow")}</p>
           </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-5 max-w-4xl text-balance font-display text-[2.65rem] leading-[1.1] tracking-tight text-foreground sm:mt-6 sm:text-6xl md:text-[4.5rem]">
+          <Reveal delay={0.05}>
+            <h1 className="mt-4 max-w-4xl text-balance font-display text-[2.3rem] leading-[1.1] tracking-tight text-foreground sm:mt-6 sm:text-6xl md:text-[4.5rem]">
               {t("heroTitlePart1")}{" "}
               <span className="italic text-accent">
                 {t("heroTitlePart2")}
@@ -110,31 +115,43 @@ export default async function Home({
               {t("heroTitlePart3")}
             </h1>
           </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted sm:mt-6 sm:text-lg md:text-xl">
+          <Reveal delay={0.1}>
+            <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted sm:mt-6 sm:text-lg md:text-xl">
               {t("heroSubtitle")}
             </p>
           </Reveal>
-          <Reveal delay={0.24}>
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3 text-sm text-background transition-all hover:bg-accent dark:bg-background dark:text-foreground dark:border dark:border-foreground/30 dark:hover:border-accent"
+          <Reveal delay={0.15}>
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <a
+                href={createWhatsAppUrl(t("heroWaMessage"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground sm:px-7"
               >
-                {t("getInTouch")}
-                <span>→</span>
-              </Link>
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                {t("heroWhatsapp")}
+              </a>
               <Link
-                href="/work"
-                className="group inline-flex min-h-11 items-center justify-center text-sm text-foreground underline underline-offset-4 transition-colors hover:text-accent sm:justify-start"
+                href="/profile"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-foreground/30 px-4 py-3 text-sm text-foreground transition-colors hover:border-accent hover:text-accent sm:px-7"
               >
-                {t("exploreWork")}
+                {t("heroPricing")}
+                <span aria-hidden>→</span>
               </Link>
             </div>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+              <span>{t("heroProof", { count: stats.totalProjects, price: formatPrice(startingPrice, locale) })}</span>
+              <a
+                href="#work"
+                className="text-foreground underline underline-offset-4 transition-colors hover:text-accent"
+              >
+                {t("exploreWork")}
+              </a>
+            </p>
           </Reveal>
           </div>
 
-          <Reveal delay={0.2} className="border-t border-border pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pb-4 lg:pl-10 lg:pt-0">
+          <Reveal delay={0.2} className="border-t border-border pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <p className="kicker">{t("heroFocusTitle")}</p>
             <div className="mt-5 divide-y divide-border border-y border-border">
               {heroFocusItems.map((item, index) => (
@@ -146,7 +163,7 @@ export default async function Home({
                 </div>
               ))}
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
+            <p className="mt-5 hidden max-w-sm text-sm leading-relaxed text-muted sm:block">
               {t("heroFocusNote")}
             </p>
           </Reveal>
