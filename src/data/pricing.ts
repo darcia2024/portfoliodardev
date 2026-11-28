@@ -66,14 +66,6 @@ export type ServiceKey = (typeof SERVICES)[number]["key"];
  */
 export const EXTRA_GROUPS = [
   {
-    key: "eduVideo",
-    items: [
-      { key: "videoTrial", code: "E1", price: 900_000 },
-      { key: "videoRoutine", code: "E2", price: 2_000_000 },
-      { key: "videoActive", code: "E3", price: 2_800_000 },
-    ],
-  },
-  {
     key: "ugcVideo",
     items: [
       { key: "ugcSingle", code: "U1", price: 300_000 },
