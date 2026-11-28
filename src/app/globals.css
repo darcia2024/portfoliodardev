@@ -87,6 +87,16 @@ body {
   .print-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
+  .print-cols-cover {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important;
+    align-items: end;
+  }
+  .print-cols-cover > * {
+    grid-column: auto !important;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
   h2 {
     break-after: avoid;
   }

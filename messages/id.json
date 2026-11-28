@@ -236,16 +236,34 @@
     "pricingTitle": "Layanan & harga",
     "pricingSubtitle": "Tiga jenis pekerjaan yang paling sering diminta. Harga di bawah adalah titik awal; angka final menyesuaikan fitur dan skala setelah konsultasi.",
     "startingFrom": "Mulai dari",
-    "includesLabel": "Yang termasuk",
+    "recommended": "Rekomendasi",
     "examplesLabel": "Contoh proyek",
-    "askThisPackage": "Tanya paket ini →",
-    "waMessage": "Halo Daru, saya tertarik dengan layanan {service}. Bisa minta penawaran?",
-    "includes": {
-      "businessWebsite": ["Desain sesuai identitas brand", "Halaman yang dibutuhkan: beranda, layanan, profil, kontak", "Tampil rapi di HP dan desktop", "Formulir atau tombol langsung ke WhatsApp", "SEO dasar dan pemasangan domain", "Panduan mengubah konten sendiri"],
-      "internalSystem": ["Pemetaan alur kerja yang berjalan sekarang", "Dashboard dan hak akses per peran", "Database, login, dan laporan", "Bisa dipakai di HP (PWA)", "Dokumen serah terima dan pelatihan tim"],
-      "digitalProduct": ["Strategi produk dan PRD", "Desain UX/UI dan alur pengguna", "Aplikasi full-stack, dengan AI bila memang perlu", "Peluncuran dan deployment", "Penyempurnaan setelah live"]
+    "askThisPackage": "Tanya paket ini",
+    "waMessage": "Halo Daru, saya tertarik dengan paket {tier} untuk layanan {service}. Bisa minta penawaran?",
+    "docLabel": "Dokumen",
+    "docValue": "Profil & daftar harga",
+    "basedLabel": "Basis",
+    "basedValue": "Indonesia & Kairo, Mesir",
+    "validLabel": "Harga berlaku",
+    "services": {
+      "businessWebsite": {
+        "landing": { "name": "Landing Page", "fit": "Untuk satu produk, promo, atau acara.", "features": ["Satu halaman panjang yang terstruktur", "Desain sesuai identitas brand", "Tombol dan formulir langsung ke WhatsApp", "Tampil rapi di HP dan desktop", "SEO dasar dan pemasangan domain"] },
+        "company": { "name": "Company Profile", "fit": "Untuk bisnis jasa yang perlu tampil kredibel.", "features": ["Semua isi paket Landing Page", "Sampai 6 halaman: beranda, layanan, profil, portofolio, kontak", "Galeri dan testimoni", "Peta lokasi dan jam operasional", "Panduan mengubah konten sendiri"] },
+        "catalog": { "name": "Website + Katalog", "fit": "Untuk travel, toko, atau lembaga dengan banyak paket dan produk.", "features": ["Semua isi paket Company Profile", "Katalog paket atau produk dengan halaman detail", "Panel admin untuk menambah dan mengubah isi", "Blog atau artikel", "Filter dan pencarian"] }
+      },
+      "internalSystem": {
+        "starter": { "name": "Starter", "fit": "Untuk satu alur kerja yang paling menyita waktu.", "features": ["Satu alur utama, misalnya pendaftaran, booking, atau stok", "Dua peran pengguna", "Dashboard ringkas", "Login dan database", "Bisa dipakai di HP (PWA)"] },
+        "business": { "name": "Bisnis", "fit": "Untuk tim yang menjalankan beberapa proses sekaligus.", "features": ["Beberapa modul yang saling terhubung", "Hak akses per peran", "Laporan dan ekspor Excel atau PDF", "Notifikasi dan pesan WhatsApp siap kirim", "Dokumen serah terima dan pelatihan tim"] },
+        "enterprise": { "name": "Enterprise", "fit": "Untuk banyak cabang, divisi, atau operasional yang sudah besar.", "features": ["Semua isi paket Bisnis", "Multi cabang atau divisi", "Integrasi pembayaran dan layanan lain", "Jejak audit aktivitas pengguna", "Migrasi data dari spreadsheet lama"] }
+      },
+      "digitalProduct": {
+        "mvp": { "name": "MVP", "fit": "Untuk menguji ide dengan pengguna pertama.", "features": ["Strategi produk dan PRD", "Desain UX/UI untuk fitur inti", "Aplikasi web full-stack", "Login dan database", "Rilis ke pengguna pertama"] },
+        "growth": { "name": "Growth", "fit": "Untuk produk yang siap dijual dan dikembangkan.", "features": ["Semua isi paket MVP", "Pembayaran dan langganan", "Panel admin dan analitik", "Fitur AI bila memang dibutuhkan", "Penyempurnaan setelah rilis"] },
+        "scale": { "name": "Scale", "fit": "Untuk produk dengan banyak jenis pengguna dan platform.", "features": ["Semua isi paket Growth", "Web dan aplikasi HP (PWA)", "Banyak peran dan organisasi", "Integrasi layanan pihak ketiga", "Pengujian otomatis dan pemantauan"] }
+      }
     },
-    "notes": ["Semua harga adalah harga mulai dari. Angka final diberikan setelah konsultasi gratis.", "Domain dan layanan pihak ketiga berbayar (misalnya WhatsApp API) dibayar terpisah.", "Kebutuhan di luar tiga paket ini bisa dibicarakan langsung."],
+    "termsTitle": "Ketentuan harga",
+    "notes": ["Harga di atas adalah perkiraan awal per paket. Angka final diberikan setelah konsultasi gratis, sesuai fitur dan skala.", "Paket bertanda \"mulai dari\" menyesuaikan jumlah cabang, pengguna, dan integrasi.", "Domain (sekitar Rp200 rb per tahun) dan layanan pihak ketiga berbayar dibayar terpisah.", "Kebutuhan di luar paket bisa dibicarakan langsung."],
     "processTitle": "Cara kerja",
     "clientsTitle": "Klien yang pernah ditangani",
     "sectors": ["Travel umrah", "Yayasan pendidikan Islam", "Lembaga kursus", "Organisasi mahasiswa", "UMKM dan barbershop", "Eksportir", "Pengembang properti", "Brand dan jasa kreatif"],

@@ -218,16 +218,34 @@
     "pricingTitle": "Services & pricing",
     "pricingSubtitle": "The three kinds of work asked for most. Prices below are starting points; the final figure depends on features and scale, agreed after a consultation.",
     "startingFrom": "Starting from",
-    "includesLabel": "What's included",
+    "recommended": "Recommended",
     "examplesLabel": "Example projects",
-    "askThisPackage": "Ask about this package →",
-    "waMessage": "Hi Daru, I'm interested in your {service} service. Could I get a quote?",
-    "includes": {
-      "businessWebsite": ["Design that follows the brand identity", "The pages a business needs: home, services, profile, contact", "Clean on phone and desktop", "A form or button straight to WhatsApp", "Basic SEO and domain setup", "A guide to editing content yourself"],
-      "internalSystem": ["Mapping of the current workflow", "Dashboards and access per role", "Database, login, and reports", "Works on phones (PWA)", "Handover documents and team training"],
-      "digitalProduct": ["Product strategy and PRD", "UX/UI design and user flows", "Full-stack app, with AI where it earns its place", "Launch and deployment", "Iteration after launch"]
+    "askThisPackage": "Ask about this package",
+    "waMessage": "Hi Daru, I'm interested in the {tier} package for {service}. Could I get a quote?",
+    "docLabel": "Document",
+    "docValue": "Profile & pricing",
+    "basedLabel": "Based in",
+    "basedValue": "Indonesia & Cairo, Egypt",
+    "validLabel": "Prices valid from",
+    "services": {
+      "businessWebsite": {
+        "landing": { "name": "Landing Page", "fit": "For one product, promotion, or event.", "features": ["One structured long page", "Design that follows the brand identity", "Buttons and a form straight to WhatsApp", "Clean on phone and desktop", "Basic SEO and domain setup"] },
+        "company": { "name": "Company Profile", "fit": "For service businesses that need to look credible.", "features": ["Everything in Landing Page", "Up to 6 pages: home, services, profile, portfolio, contact", "Gallery and testimonials", "Location map and opening hours", "A guide to editing content yourself"] },
+        "catalog": { "name": "Website + Catalogue", "fit": "For travel agencies, shops, or institutions with many packages or products.", "features": ["Everything in Company Profile", "A package or product catalogue with detail pages", "Admin panel to add and edit content", "Blog or articles", "Filters and search"] }
+      },
+      "internalSystem": {
+        "starter": { "name": "Starter", "fit": "For the one workflow that takes the most time.", "features": ["One main flow, such as registration, booking, or stock", "Two user roles", "A compact dashboard", "Login and database", "Works on phones (PWA)"] },
+        "business": { "name": "Business", "fit": "For teams running several processes at once.", "features": ["Several connected modules", "Access per role", "Reports and Excel or PDF export", "Notifications and ready-to-send WhatsApp messages", "Handover documents and team training"] },
+        "enterprise": { "name": "Enterprise", "fit": "For many branches, divisions, or large operations.", "features": ["Everything in Business", "Multiple branches or divisions", "Payment and other service integrations", "Audit trail of user activity", "Data migration from old spreadsheets"] }
+      },
+      "digitalProduct": {
+        "mvp": { "name": "MVP", "fit": "For testing an idea with the first users.", "features": ["Product strategy and PRD", "UX/UI design for the core features", "Full-stack web app", "Login and database", "Launch to the first users"] },
+        "growth": { "name": "Growth", "fit": "For a product ready to sell and grow.", "features": ["Everything in MVP", "Payments and subscriptions", "Admin panel and analytics", "AI features where they earn their place", "Iteration after launch"] },
+        "scale": { "name": "Scale", "fit": "For products with many user types and platforms.", "features": ["Everything in Growth", "Web and phone app (PWA)", "Many roles and organisations", "Third-party integrations", "Automated testing and monitoring"] }
+      }
     },
-    "notes": ["All prices are starting prices. The final figure is given after a free consultation.", "Domains and paid third-party services (such as the WhatsApp API) are billed separately.", "Needs outside these three packages can be discussed directly."],
+    "termsTitle": "Pricing terms",
+    "notes": ["Prices above are initial estimates per package. The final figure is given after a free consultation, based on features and scale.", "Packages marked \"starting from\" depend on the number of branches, users, and integrations.", "Domains (about IDR 200K per year) and paid third-party services are billed separately.", "Needs outside the packages can be discussed directly."],
     "processTitle": "How I work",
     "clientsTitle": "Clients served",
     "sectors": ["Umrah travel agencies", "Islamic education foundations", "Course providers", "Student organizations", "Small businesses and barbershops", "Exporters", "Property developers", "Brands and creative services"],
