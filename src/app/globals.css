@@ -61,6 +61,59 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Print (Save as PDF): light ink on white, site chrome and buttons hidden */
+@media print {
+  html,
+  html.dark {
+    --background: #ffffff;
+    --foreground: #191712;
+    --muted: #57524a;
+    --muted-2: #6f6a5f;
+    --border: #ddd6ca;
+    --surface: #f5f1ea;
+    --surface-2: #efe9df;
+    --accent: #8a6326;
+    color-scheme: light;
+  }
+  @page {
+    margin: 12mm;
+  }
+  html {
+    font-size: 10.5px;
+  }
+  .print-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .print-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+  body > header,
+  body > footer,
+  header.sticky,
+  footer,
+  .no-print,
+  script[src*="insights"] {
+    display: none !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-card {
+    break-inside: avoid;
+  }
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);

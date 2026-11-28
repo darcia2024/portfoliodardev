@@ -17,6 +17,7 @@ export function SiteHeader() {
   const NAV = [
     { href: "/work", label: t("work") },
     { href: "/about", label: t("about") },
+    { href: "/profile", label: t("profile") },
     { href: "/contact", label: t("contact") },
   ];
 

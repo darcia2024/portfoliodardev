@@ -15,7 +15,8 @@
     "archive": "Arsip",
     "contact": "Kontak",
     "letsTalk": "Hubungi Saya",
-    "toggleMenu": "Buka menu"
+    "toggleMenu": "Buka menu",
+    "profile": "Profil & Harga"
   },
   "footer": {
     "heading": "Yuk, bangun sesuatu.",
@@ -219,6 +220,37 @@
     "relatedSiteTitle": "Situs Terkait",
     "relatedSiteNote": "Ini adalah situs brand & konten Markaz Fiqih , berisi artikel, kegiatan, dan para kontributor. Produk utamanya adalah platform kelas.",
     "exploreRelatedSite": "Kunjungi Situs"
+  },
+  "profilePage": {
+    "metaTitle": "Profil & Daftar Harga",
+    "eyebrow": "Profil & daftar harga",
+    "title": "Dar Dev: profil dan daftar harga",
+    "intro": "Dar Dev membangun produk digital dari ide sampai rilis: website bisnis, sistem operasional internal, dan produk digital baru, untuk klien di Indonesia dan Mesir.",
+    "savePdf": "Simpan sebagai PDF",
+    "askQuote": "Minta penawaran lewat WhatsApp →",
+    "aboutTitle": "Tentang Dar Dev",
+    "aboutBody": "Dar Dev adalah studio digital product builder yang dijalankan Daru dari Indonesia dan Kairo. Strategi produk, desain, dan engineering dikerjakan dalam satu proses, jadi klien cukup berurusan dengan satu orang dari masalah sampai produk yang live.",
+    "statProjects": "Proyek dibangun",
+    "statDeliveries": "Diserahkan ke klien",
+    "statDisciplines": "Bidang dikerjakan",
+    "pricingTitle": "Layanan & harga",
+    "pricingSubtitle": "Tiga jenis pekerjaan yang paling sering diminta. Harga di bawah adalah titik awal; angka final menyesuaikan fitur dan skala setelah konsultasi.",
+    "startingFrom": "Mulai dari",
+    "includesLabel": "Yang termasuk",
+    "examplesLabel": "Contoh proyek",
+    "askThisPackage": "Tanya paket ini →",
+    "waMessage": "Halo Daru, saya tertarik dengan layanan {service}. Bisa minta penawaran?",
+    "includes": {
+      "businessWebsite": ["Desain sesuai identitas brand", "Halaman yang dibutuhkan: beranda, layanan, profil, kontak", "Tampil rapi di HP dan desktop", "Formulir atau tombol langsung ke WhatsApp", "SEO dasar dan pemasangan domain", "Panduan mengubah konten sendiri"],
+      "internalSystem": ["Pemetaan alur kerja yang berjalan sekarang", "Dashboard dan hak akses per peran", "Database, login, dan laporan", "Bisa dipakai di HP (PWA)", "Dokumen serah terima dan pelatihan tim"],
+      "digitalProduct": ["Strategi produk dan PRD", "Desain UX/UI dan alur pengguna", "Aplikasi full-stack, dengan AI bila memang perlu", "Peluncuran dan deployment", "Penyempurnaan setelah live"]
+    },
+    "notes": ["Semua harga adalah harga mulai dari. Angka final diberikan setelah konsultasi gratis.", "Domain dan layanan pihak ketiga berbayar (misalnya WhatsApp API) dibayar terpisah.", "Kebutuhan di luar tiga paket ini bisa dibicarakan langsung."],
+    "processTitle": "Cara kerja",
+    "clientsTitle": "Klien yang pernah ditangani",
+    "sectors": ["Travel umrah", "Yayasan pendidikan Islam", "Lembaga kursus", "Organisasi mahasiswa", "UMKM dan barbershop", "Eksportir", "Pengembang properti", "Brand dan jasa kreatif"],
+    "contactTitle": "Kontak",
+    "websiteLabel": "Website"
   },
   "aboutPage": {
     "eyebrow": "Tentang",

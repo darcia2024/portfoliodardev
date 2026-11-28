@@ -15,6 +15,7 @@
     "archive": "Archive",
     "contact": "Contact",
     "letsTalk": "Get in touch",
+    "profile": "Profile & Pricing",
     "toggleMenu": "Toggle menu"
   },
   "footer": {
@@ -201,6 +202,37 @@
     "relatedSiteTitle": "Related Site",
     "relatedSiteNote": "This is the brand & content site for Markaz Fiqih , articles, events, and contributors. The main product is the class platform.",
     "exploreRelatedSite": "Explore Site"
+  },
+  "profilePage": {
+    "metaTitle": "Profile & Pricing",
+    "eyebrow": "Profile & pricing",
+    "title": "Dar Dev: profile and pricing",
+    "intro": "Dar Dev builds digital products from idea to launch: business websites, internal operating systems, and new digital products, for clients in Indonesia and Egypt.",
+    "savePdf": "Save as PDF",
+    "askQuote": "Ask for a quote on WhatsApp →",
+    "aboutTitle": "About Dar Dev",
+    "aboutBody": "Dar Dev is a digital product builder run by Daru from Indonesia and Cairo. Product strategy, design, and engineering happen in one process, so a client deals with one person from the problem to the live product.",
+    "statProjects": "Projects built",
+    "statDeliveries": "Client deliveries",
+    "statDisciplines": "Disciplines covered",
+    "pricingTitle": "Services & pricing",
+    "pricingSubtitle": "The three kinds of work asked for most. Prices below are starting points; the final figure depends on features and scale, agreed after a consultation.",
+    "startingFrom": "Starting from",
+    "includesLabel": "What's included",
+    "examplesLabel": "Example projects",
+    "askThisPackage": "Ask about this package →",
+    "waMessage": "Hi Daru, I'm interested in your {service} service. Could I get a quote?",
+    "includes": {
+      "businessWebsite": ["Design that follows the brand identity", "The pages a business needs: home, services, profile, contact", "Clean on phone and desktop", "A form or button straight to WhatsApp", "Basic SEO and domain setup", "A guide to editing content yourself"],
+      "internalSystem": ["Mapping of the current workflow", "Dashboards and access per role", "Database, login, and reports", "Works on phones (PWA)", "Handover documents and team training"],
+      "digitalProduct": ["Product strategy and PRD", "UX/UI design and user flows", "Full-stack app, with AI where it earns its place", "Launch and deployment", "Iteration after launch"]
+    },
+    "notes": ["All prices are starting prices. The final figure is given after a free consultation.", "Domains and paid third-party services (such as the WhatsApp API) are billed separately.", "Needs outside these three packages can be discussed directly."],
+    "processTitle": "How I work",
+    "clientsTitle": "Clients served",
+    "sectors": ["Umrah travel agencies", "Islamic education foundations", "Course providers", "Student organizations", "Small businesses and barbershops", "Exporters", "Property developers", "Brands and creative services"],
+    "contactTitle": "Contact",
+    "websiteLabel": "Website"
   },
   "aboutPage": {
     "eyebrow": "About",
