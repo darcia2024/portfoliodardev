@@ -60,23 +60,58 @@ export const SERVICES = [
 export type ServiceKey = (typeof SERVICES)[number]["key"];
 
 /** Smaller services quoted in past offers; names and notes live in messages under profilePage.extras. */
-export const EXTRAS = [
-  { key: "videoTrial", price: 900_000 },
-  { key: "videoRoutine", price: 2_000_000 },
-  { key: "videoActive", price: 2_800_000 },
-  { key: "ugcSingle", price: 300_000 },
-  { key: "ugcPack8", price: 2_000_000 },
-  { key: "ugcPack10", price: 2_400_000 },
-  { key: "explainerSingle", price: 300_000 },
-  { key: "explainerPack8", price: 2_000_000 },
-  { key: "explainerPack10", price: 2_400_000 },
-  { key: "testimonialSite", price: 650_000 },
-  { key: "cvBasic", price: 450_000 },
-  { key: "cvPlus", price: 750_000 },
-  { key: "cvFull", price: 950_000 },
-  { key: "logo", price: 700_000 },
-  { key: "poster", price: 100_000, startingAt: true },
-  { key: "catalogPrint", price: 1_500_000 },
+/**
+ * Grouped so each option has a short code a client can quote in chat ("saya mau U2").
+ * Keep codes stable once published: clients may already refer to them.
+ */
+export const EXTRA_GROUPS = [
+  {
+    key: "eduVideo",
+    items: [
+      { key: "videoTrial", code: "E1", price: 900_000 },
+      { key: "videoRoutine", code: "E2", price: 2_000_000 },
+      { key: "videoActive", code: "E3", price: 2_800_000 },
+    ],
+  },
+  {
+    key: "ugcVideo",
+    items: [
+      { key: "ugcSingle", code: "U1", price: 300_000 },
+      { key: "ugcPack8", code: "U2", price: 2_000_000 },
+      { key: "ugcPack10", code: "U3", price: 2_400_000 },
+    ],
+  },
+  {
+    key: "explainerVideo",
+    items: [
+      { key: "explainerSingle", code: "X1", price: 300_000 },
+      { key: "explainerPack8", code: "X2", price: 2_000_000 },
+      { key: "explainerPack10", code: "X3", price: 2_400_000 },
+    ],
+  },
+  {
+    key: "onlineCv",
+    items: [
+      { key: "cvBasic", code: "C1", price: 450_000 },
+      { key: "cvPlus", code: "C2", price: 750_000 },
+      { key: "cvFull", code: "C3", price: 950_000 },
+    ],
+  },
+  {
+    key: "testimonial",
+    items: [
+      { key: "testimonialSite", code: "T1", price: 650_000 },
+      { key: "testimonialVoice", code: "T2", price: 200_000 },
+    ],
+  },
+  {
+    key: "design",
+    items: [
+      { key: "logo", code: "D1", price: 700_000 },
+      { key: "poster", code: "D2", price: 100_000, startingAt: true },
+      { key: "catalogPrint", code: "D3", price: 1_500_000 },
+    ],
+  },
 ] as const;
 
 /** "Rp1,5 jt" / "Rp750 rb" in Indonesian, "IDR 1.5M" / "IDR 750K" in English. */

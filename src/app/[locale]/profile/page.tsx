@@ -6,10 +6,55 @@ import { PrintButton } from "@/components/print-button";
 import { cn } from "@/lib/utils";
 import { getPortfolioStats, getProjectBySlug } from "@/data/projects";
 import Image from "next/image";
-import { EXTRAS, PRICES_VALID_FROM, SERVICES, formatPrice } from "@/data/pricing";
+import {
+  Clapperboard,
+  Globe,
+  GraduationCap,
+  IdCard,
+  LayoutDashboard,
+  MessageSquareQuote,
+  Palette,
+  Presentation,
+  Rocket,
+  Sparkles,
+  Store,
+  Ticket,
+  type LucideIcon,
+} from "lucide-react";
+import { EXTRA_GROUPS, PRICES_VALID_FROM, SERVICES, formatPrice } from "@/data/pricing";
 import { EMAIL_ADDRESS, WHATSAPP_URL, createWhatsAppUrl } from "@/lib/contact";
 
 const PROCESS_KEYS = ["understand", "design", "build", "ship"] as const;
+
+const ICONS: Record<string, LucideIcon> = {
+  businessWebsite: Globe,
+  onlineClass: GraduationCap,
+  onlineShop: Store,
+  registration: Ticket,
+  internalSystem: LayoutDashboard,
+  digitalProduct: Rocket,
+  eduVideo: Clapperboard,
+  ugcVideo: Sparkles,
+  explainerVideo: Presentation,
+  onlineCv: IdCard,
+  testimonial: MessageSquareQuote,
+  design: Palette,
+};
+
+function GroupIcon({ name, size = "md" }: { name: string; size?: "md" | "sm" }) {
+  const Icon = ICONS[name];
+  if (!Icon) return null;
+  return (
+    <span
+      className={cn(
+        "grid shrink-0 place-items-center rounded-xl bg-accent/15 text-accent",
+        size === "md" ? "h-11 w-11" : "h-10 w-10"
+      )}
+    >
+      <Icon className={size === "md" ? "h-5 w-5" : "h-[18px] w-[18px]"} strokeWidth={1.75} aria-hidden />
+    </span>
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -152,9 +197,12 @@ export default async function ProfilePage({
           <div className="mt-12 space-y-16 sm:mt-14 sm:space-y-20">
             {SERVICES.map((service) => (
               <div key={service.key} className="print-block">
-                <h3 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">
-                  {t(`serviceIntro.${service.key}.title`)}
-                </h3>
+                <div className="flex items-center gap-3">
+                  <GroupIcon name={service.key} />
+                  <h3 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">
+                    {t(`serviceIntro.${service.key}.title`)}
+                  </h3>
+                </div>
                 <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
                   {t(`serviceIntro.${service.key}.description`)}
                 </p>
@@ -247,32 +295,67 @@ export default async function ProfilePage({
 
       {/* Other services */}
       <section className="print-page-break border-t border-border py-12 sm:py-16">
-        <Container className="print-block">
+        <Container>
           <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("extrasTitle")}</h2>
           <p className="mt-3 max-w-2xl text-muted">{t("extrasSubtitle")}</p>
-          <ul className="print-cols-3 mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {EXTRAS.map((extra) => (
-              <li key={extra.key} className="flex items-start justify-between gap-4 rounded-xl bg-surface px-5 py-4">
-                <div>
-                  <p className="text-sm text-foreground">{t(`extras.${extra.key}.name`)}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">{t(`extras.${extra.key}.note`)}</p>
+          <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm text-foreground">
+            {t.rich("extrasHowTo", {
+              code: (chunks) => (
+                <span className="rounded-md bg-accent px-2 py-0.5 font-display text-xs text-background">{chunks}</span>
+              ),
+            })}
+          </p>
+
+          <div className="print-cols-3 mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {EXTRA_GROUPS.map((group) => (
+              <article key={group.key} className="print-card rounded-2xl border border-border bg-surface p-5 sm:p-6">
+                <div className="flex items-center gap-3">
+                  <GroupIcon name={group.key} size="sm" />
+                  <h3 className="font-display text-xl tracking-tight text-foreground">
+                    {t(`extraGroups.${group.key}.title`)}
+                  </h3>
                 </div>
-                <p className="shrink-0 text-right font-display text-lg tracking-tight text-foreground">
-                  {"startingAt" in extra && extra.startingAt && (
-                    <span className="block text-xs font-normal text-muted">{t("startingFrom")}</span>
-                  )}
-                  {formatPrice(extra.price, locale)}
-                </p>
-              </li>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{t(`extraGroups.${group.key}.description`)}</p>
+                <ul className="mt-5 space-y-2">
+                  {group.items.map((item) => {
+                    const name = t(`extras.${item.key}.name`);
+                    return (
+                      <li key={item.key} className="flex items-center gap-3 rounded-xl bg-background px-3 py-3 sm:gap-4 sm:px-4">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent font-display text-sm text-background">
+                          {item.code}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm text-foreground">{name}</p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted">{t(`extras.${item.key}.note`)}</p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          {"startingAt" in item && item.startingAt && (
+                            <span className="block text-[11px] text-muted">{t("startingFrom")}</span>
+                          )}
+                          <p className="font-display text-lg tracking-tight text-foreground">{formatPrice(item.price, locale)}</p>
+                          <a
+                            href={createWhatsAppUrl(t("extrasWaMessage", { code: item.code, item: `${t(`extraGroups.${group.key}.title`)} · ${name}` }))}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="no-print text-xs text-accent underline underline-offset-4 hover:opacity-80"
+                          >
+                            {t("orderLabel")}
+                          </a>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </article>
             ))}
-          </ul>
+          </div>
         </Container>
       </section>
 
       {/* Terms, process, contact */}
       <section className="border-t border-border py-12 sm:py-16">
         <Container className="space-y-14">
-          <div className="print-block">
+          <div>
             <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">{t("termsTitle")}</h2>
             <ul className="print-cols-2 mt-5 grid grid-cols-1 gap-3 text-sm leading-relaxed text-muted md:grid-cols-2">
               {notes.map((note) => (
