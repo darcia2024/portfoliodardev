@@ -160,6 +160,15 @@ body {
   .cv-ats-item {
     break-inside: avoid;
   }
+  .cv-ats-project {
+    margin-bottom: 8pt;
+  }
+  .cv-ats-project ul {
+    margin-top: 1pt;
+  }
+  .cv-ats-para + .cv-ats-para {
+    margin-top: 5pt;
+  }
   .print-block {
     break-inside: avoid;
   }

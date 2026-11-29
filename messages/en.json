@@ -375,7 +375,18 @@
     ],
     "atsProjectsTitle": "Projects",
     "atsRoleLabel": "Role",
-    "atsNote": "The PDF is saved in an ATS-friendly format: one column, plain text, no photo or icons, so hiring systems can read it."
+    "aboutTitle": "About Me",
+    "aboutParagraphs": [
+      "I am a full-stack developer and digital product builder working between Indonesia and Cairo, Egypt. I take a product from a messy real-world problem to a working system people use: product strategy and PRD, UI/UX and brand design, full-stack development, AI integration, and deployment, usually as the only person on the build.",
+      "Since {year} I have shipped {count} projects, {live} of them live in production and {delivered} custom systems handed over to clients, for Umrah travel agencies, Islamic education foundations, course providers, student organisations, exporters, property developers, and small businesses. Much of my work starts from problems I see first-hand in the Indonesian student community in Egypt (Masisir): scattered information, manual operations, and workflows that still run on WhatsApp and spreadsheets.",
+      "I work in TypeScript across React, Next.js, Node.js, and PostgreSQL (mostly on Supabase), ship on Vercel, and write tests with Vitest and Playwright where the system needs to stay reliable."
+    ],
+    "atsFeaturedTitle": "Selected Projects",
+    "atsOtherTitle": "Other Projects",
+    "atsKeyWorkLabel": "Key work",
+    "atsTechLabel": "Tech",
+    "atsProjectsNote": "Screenshots and full case studies for every project: dardevs.vercel.app/work",
+    "atsNote": "The PDF is saved in English in an ATS-friendly format: one column, plain text, no photo or icons, so hiring systems can read it."
   },
   "contactPage": {
     "eyebrow": "Contact",

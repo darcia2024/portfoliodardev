@@ -13,6 +13,11 @@ import { EMAIL_ADDRESS, WHATSAPP_DISPLAY, createWhatsAppUrl } from "@/lib/contac
 
 const CAPABILITY_KEYS = ["product", "engineering", "ai", "design"] as const;
 
+/** Project copy uses " , " where a dash was dropped; read as a normal comma. */
+function tidy(text: string) {
+  return text.replace(/\s+,\s+/g, ", ").replace(/\s+,$/, "");
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -83,13 +88,31 @@ export default async function CvPage({
     [t("languagesTitle"), CV_LANGUAGES],
   ];
 
-  const atsPoints = (t.raw("atsJobPoints") as string[]).map((point) =>
-    point
+  const fill = (text: string) =>
+    text
+      .replace("{year}", String(startYear))
       .replace("{count}", String(counts.count))
       .replace("{live}", String(counts.live))
-      .replace("{delivered}", String(counts.delivered))
+      .replace("{delivered}", String(counts.delivered));
+  const aboutParagraphs = (t.raw("aboutParagraphs") as string[]).map(fill);
+
+  // The PDF is always in English, since it is what gets sent with job applications.
+  const en = await getTranslations({ locale: "en", namespace: "cvPage" });
+  const enCapabilities = await getTranslations({ locale: "en", namespace: "capabilities" });
+  const enStack = await getTranslations({ locale: "en", namespace: "stack" });
+  const enStatus = await getTranslations({ locale: "en", namespace: "status" });
+  const enProjects = getAllProjects("en");
+  const enSelected = CV_PROJECT_SLUGS.map((slug) => enProjects.find((p) => p.slug === slug)).filter(
+    (p) => p !== undefined
   );
-  const toolNames = STACK_ITEMS.map((item) => tStack(`items.${item.nameKey}`)).join(", ");
+  const enOthers = enProjects.filter((p) => !(CV_PROJECT_SLUGS as readonly string[]).includes(p.slug));
+  const atsAbout = (en.raw("aboutParagraphs") as string[]).map(fill);
+  const atsPoints = (en.raw("atsJobPoints") as string[]).map(fill);
+  const toolNames = STACK_ITEMS.map((item) => enStack(`items.${item.nameKey}`)).join(", ");
+  const atsExtraSections: [string, CvEntry[]][] = [
+    [en("educationTitle"), CV_EDUCATION],
+    [en("languagesTitle"), CV_LANGUAGES],
+  ];
 
   return (
     <>
@@ -101,37 +124,41 @@ export default async function CvPage({
       <article className="cv-ats print-only hidden">
         <header>
           <h1>Daru</h1>
-          <p className="cv-ats-role">{t("atsRole")}</p>
+          <p className="cv-ats-role">{en("atsRole")}</p>
           <p>
-            {t("location")} | {WHATSAPP_DISPLAY} | {EMAIL_ADDRESS} | dardevs.vercel.app
+            {en("location")} | +62 {WHATSAPP_DISPLAY.slice(1)} | {EMAIL_ADDRESS} | dardevs.vercel.app
           </p>
         </header>
 
         <section>
-          <h2>{t("atsSummaryTitle")}</h2>
-          <p>{t("summary", { year: startYear, count: counts.count })}</p>
+          <h2>{en("aboutTitle")}</h2>
+          {atsAbout.map((paragraph) => (
+            <p key={paragraph} className="cv-ats-para">
+              {paragraph}
+            </p>
+          ))}
         </section>
 
         <section>
-          <h2>{t("skillsTitle")}</h2>
+          <h2>{en("skillsTitle")}</h2>
           <ul>
             {CAPABILITY_KEYS.map((key) => (
               <li key={key}>
-                <strong>{tCapabilities(`${key}.title`)}:</strong>{" "}
-                {(tCapabilities.raw(`${key}.items`) as string[]).join(", ")}
+                <strong>{enCapabilities(`${key}.title`)}:</strong>{" "}
+                {(enCapabilities.raw(`${key}.items`) as string[]).join(", ")}
               </li>
             ))}
             <li>
-              <strong>{t("atsToolsLabel")}:</strong> {toolNames}
+              <strong>{en("atsToolsLabel")}:</strong> {toolNames}
             </li>
           </ul>
         </section>
 
         <section>
-          <h2>{t("atsExperienceTitle")}</h2>
-          <h3>{t("atsJobTitle")}</h3>
+          <h2>{en("atsExperienceTitle")}</h2>
+          <h3>{en("atsJobTitle")}</h3>
           <p>
-            {t("atsJobPlace")} | {startYear} – {t("present")}
+            {en("atsJobPlace")} | {startYear} – {en("present")}
           </p>
           <ul>
             {atsPoints.map((point) => (
@@ -141,33 +168,64 @@ export default async function CvPage({
         </section>
 
         <section>
-          <h2>{t("atsProjectsTitle")}</h2>
-          {selected.map((project) => (
-            <div key={project.slug} className="cv-ats-item">
+          <h2>{en("atsFeaturedTitle")}</h2>
+          {enSelected.map((project) => (
+            <div key={project.slug} className="cv-ats-item cv-ats-project">
               <h3>
-                {project.title} | {project.type} | {project.year}
+                {project.title} | {project.type} | {project.year} | {enStatus(project.status)}
               </h3>
-              <p>{project.shortDescription}</p>
+              <p>{tidy(project.summary ?? project.shortDescription)}</p>
+              {project.outcomes && project.outcomes.length > 0 && (
+                <>
+                  <p>
+                    <strong>{en("atsKeyWorkLabel")}:</strong>
+                  </p>
+                  <ul>
+                    {project.outcomes.map((outcome) => (
+                      <li key={outcome}>{tidy(outcome)}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {project.technicalBuild && (
+                <p>
+                  <strong>{en("atsTechLabel")}:</strong> {tidy(project.technicalBuild)}
+                </p>
+              )}
               {project.role && (
                 <p>
-                  {t("atsRoleLabel")}: {project.role.join(", ")}
+                  <strong>{en("atsRoleLabel")}:</strong> {project.role.join(", ")}
                 </p>
               )}
             </div>
           ))}
-          <p style={{ marginTop: "8pt" }}>{t("projectsNote", { count: counts.count })}</p>
         </section>
 
-        {extraSections
+        <section>
+          <h2>{en("atsOtherTitle")}</h2>
+          <ul>
+            {enOthers.map((project) => (
+              <li key={project.slug}>
+                <strong>
+                  {project.title} ({project.type}, {project.year}, {enStatus(project.status)}):
+                </strong>{" "}
+                {tidy(project.shortDescription)}
+              </li>
+            ))}
+          </ul>
+          <p style={{ marginTop: "8pt" }}>{en("atsProjectsNote")}</p>
+        </section>
+
+        {atsExtraSections
           .filter(([, entries]) => entries.length > 0)
           .map(([title, entries]) => (
             <section key={title}>
               <h2>{title}</h2>
               {entries.map((entry) => (
-                <div key={entry.title[lang]} className="cv-ats-item">
-                  <h3>{entry.title[lang]}</h3>
+                <div key={entry.title.en} className="cv-ats-item">
+                  <h3>{entry.title.en}</h3>
                   <p>
-                    {entry.place[lang]}
+                    {entry.place.en}
                     {entry.period && ` | ${entry.period}`}
                   </p>
                 </div>
@@ -238,6 +296,15 @@ export default async function CvPage({
         <Container className="print-cols-cv grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-10 lg:col-span-8">
             <div>
+              <MainHeading>{t("aboutTitle")}</MainHeading>
+              <div className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-muted">
+                {aboutParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            <div>
               <MainHeading>{t("experienceTitle")}</MainHeading>
               <div className="print-block mt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -274,7 +341,9 @@ export default async function CvPage({
                       </p>
                     </div>
                     <p className="mt-0.5 text-sm text-accent">{project.type}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.shortDescription}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {tidy(project.summary ?? project.shortDescription)}
+                    </p>
                     {project.role && (
                       <p className="mt-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-muted-2">
                         {project.role.join(" · ")}

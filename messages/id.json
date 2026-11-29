@@ -393,7 +393,17 @@
     ],
     "atsProjectsTitle": "Proyek",
     "atsRoleLabel": "Peran",
-    "atsNote": "PDF-nya tersimpan dalam format ATS-friendly: satu kolom, teks polos, tanpa foto dan ikon, jadi mudah dibaca sistem rekrutmen."
+    "aboutTitle": "Tentang Saya",
+    "aboutParagraphs": [
+      "Saya full-stack developer dan digital product builder yang bekerja dari Indonesia dan Kairo, Mesir. Saya membawa produk dari masalah nyata yang masih berantakan sampai jadi sistem yang benar-benar dipakai orang: strategi produk dan PRD, desain UI/UX dan brand, pengembangan full-stack, integrasi AI, sampai deployment, biasanya sebagai satu-satunya orang yang membangunnya.",
+      "Sejak {year} saya sudah merilis {count} proyek, {live} di antaranya live di produksi dan {delivered} sistem khusus sudah diserahkan ke klien, untuk travel umrah, yayasan pendidikan Islam, lembaga kursus, organisasi mahasiswa, eksportir, pengembang properti, dan UMKM. Banyak pekerjaan saya berawal dari masalah yang saya lihat langsung di komunitas mahasiswa Indonesia di Mesir (Masisir): informasi yang tercecer, operasional yang masih manual, dan alur kerja yang masih bergantung pada WhatsApp dan spreadsheet.",
+      "Saya bekerja dengan TypeScript di React, Next.js, Node.js, dan PostgreSQL (kebanyakan di Supabase), merilis di Vercel, dan menulis tes dengan Vitest dan Playwright untuk sistem yang harus tetap andal."
+    ],
+    "atsFeaturedTitle": "Proyek Pilihan",
+    "atsOtherTitle": "Proyek Lainnya",
+    "atsKeyWorkLabel": "Hasil kerja",
+    "atsTechLabel": "Teknologi",
+    "atsNote": "PDF-nya tersimpan dalam bahasa Inggris dan format ATS-friendly: satu kolom, teks polos, tanpa foto dan ikon, jadi mudah dibaca sistem rekrutmen."
   },
   "contactPage": {
     "eyebrow": "Kontak",
