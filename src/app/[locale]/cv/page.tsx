@@ -83,8 +83,100 @@ export default async function CvPage({
     [t("languagesTitle"), CV_LANGUAGES],
   ];
 
+  const atsPoints = (t.raw("atsJobPoints") as string[]).map((point) =>
+    point
+      .replace("{count}", String(counts.count))
+      .replace("{live}", String(counts.live))
+      .replace("{delivered}", String(counts.delivered))
+  );
+  const toolNames = STACK_ITEMS.map((item) => tStack(`items.${item.nameKey}`)).join(", ");
+
   return (
     <>
+      {/*
+        ATS version, shown only when printing or saving as PDF: one column,
+        plain system font, standard section names, no photo, icons, or chips,
+        so applicant tracking systems read the text in the right order.
+      */}
+      <article className="cv-ats print-only hidden">
+        <header>
+          <h1>Daru</h1>
+          <p className="cv-ats-role">{t("atsRole")}</p>
+          <p>
+            {t("location")} | {WHATSAPP_DISPLAY} | {EMAIL_ADDRESS} | dardevs.vercel.app
+          </p>
+        </header>
+
+        <section>
+          <h2>{t("atsSummaryTitle")}</h2>
+          <p>{t("summary", { year: startYear, count: counts.count })}</p>
+        </section>
+
+        <section>
+          <h2>{t("skillsTitle")}</h2>
+          <ul>
+            {CAPABILITY_KEYS.map((key) => (
+              <li key={key}>
+                <strong>{tCapabilities(`${key}.title`)}:</strong>{" "}
+                {(tCapabilities.raw(`${key}.items`) as string[]).join(", ")}
+              </li>
+            ))}
+            <li>
+              <strong>{t("atsToolsLabel")}:</strong> {toolNames}
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t("atsExperienceTitle")}</h2>
+          <h3>{t("atsJobTitle")}</h3>
+          <p>
+            {t("atsJobPlace")} | {startYear} – {t("present")}
+          </p>
+          <ul>
+            {atsPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{t("atsProjectsTitle")}</h2>
+          {selected.map((project) => (
+            <div key={project.slug} className="cv-ats-item">
+              <h3>
+                {project.title} | {project.type} | {project.year}
+              </h3>
+              <p>{project.shortDescription}</p>
+              {project.role && (
+                <p>
+                  {t("atsRoleLabel")}: {project.role.join(", ")}
+                </p>
+              )}
+            </div>
+          ))}
+          <p style={{ marginTop: "8pt" }}>{t("projectsNote", { count: counts.count })}</p>
+        </section>
+
+        {extraSections
+          .filter(([, entries]) => entries.length > 0)
+          .map(([title, entries]) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              {entries.map((entry) => (
+                <div key={entry.title[lang]} className="cv-ats-item">
+                  <h3>{entry.title[lang]}</h3>
+                  <p>
+                    {entry.place[lang]}
+                    {entry.period && ` | ${entry.period}`}
+                  </p>
+                </div>
+              ))}
+            </section>
+          ))}
+      </article>
+
+      <div className="no-print">
       {/* Header */}
       <section className="pt-8 pb-8 sm:pt-16 sm:pb-12">
         <Container className="print-cols-cv grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center">
@@ -137,6 +229,7 @@ export default async function CvPage({
               {t("contactMe")}
             </a>
           </div>
+          <p className="mt-3 text-sm text-muted-2">{t("atsNote")}</p>
         </Container>
       </section>
 
@@ -259,6 +352,7 @@ export default async function CvPage({
           </aside>
         </Container>
       </section>
+      </div>
     </>
   );
 }

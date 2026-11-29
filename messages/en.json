@@ -359,7 +359,23 @@
     "toolsTitle": "Tools",
     "sectorsTitle": "Client sectors",
     "educationTitle": "Education",
-    "languagesTitle": "Languages"
+    "languagesTitle": "Languages",
+    "atsRole": "Full-Stack Developer | Digital Product Builder",
+    "atsSummaryTitle": "Summary",
+    "atsToolsLabel": "Tools & technologies",
+    "atsExperienceTitle": "Work Experience",
+    "atsJobTitle": "Full-Stack Developer & Digital Product Builder (Freelance)",
+    "atsJobPlace": "Dar Dev, remote (Indonesia and Cairo)",
+    "atsJobPoints": [
+      "Designed and built {count} web projects: business websites, web apps, internal systems (ERP, travel management, LMS), and AI products.",
+      "Shipped {live} applications to production for real users, using Next.js, React, TypeScript, Node.js, PostgreSQL, and Vercel.",
+      "Built {delivered} custom systems around clients' own workflows, from requirements analysis and PRDs through handover.",
+      "Integrated AI features (OpenAI API, LLM integration, prompt engineering) into education products and knowledge-base assistants.",
+      "Owned the full product cycle: requirements research, UI/UX design in Figma, full-stack development, deployment, and post-launch improvements."
+    ],
+    "atsProjectsTitle": "Projects",
+    "atsRoleLabel": "Role",
+    "atsNote": "The PDF is saved in an ATS-friendly format: one column, plain text, no photo or icons, so hiring systems can read it."
   },
   "contactPage": {
     "eyebrow": "Contact",

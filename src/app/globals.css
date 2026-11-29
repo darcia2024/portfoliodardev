@@ -111,6 +111,55 @@ body {
   .print-cols-cv > * {
     grid-column: auto !important;
   }
+
+  /* ATS CV: plain one-column text in a system font, so parsers keep every space and word order. */
+  .cv-ats,
+  .cv-ats * {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    color: #000 !important;
+  }
+  .cv-ats {
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  .cv-ats h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .cv-ats .cv-ats-role {
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 2pt 0 4pt;
+  }
+  .cv-ats h2 {
+    font-size: 12pt;
+    font-weight: 700;
+    border-bottom: 1px solid #000;
+    padding-bottom: 2pt;
+    margin: 14pt 0 6pt;
+  }
+  .cv-ats h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin-top: 6pt;
+  }
+  .cv-ats ul {
+    list-style: disc;
+    padding-left: 14pt;
+    margin-top: 4pt;
+  }
+  .cv-ats li {
+    margin-bottom: 2pt;
+  }
+  .cv-ats strong {
+    font-weight: 700;
+  }
+  .cv-ats-item {
+    break-inside: avoid;
+  }
   .print-block {
     break-inside: avoid;
   }

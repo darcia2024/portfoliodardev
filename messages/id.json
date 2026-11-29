@@ -377,7 +377,23 @@
     "toolsTitle": "Tools",
     "sectorsTitle": "Bidang klien",
     "educationTitle": "Pendidikan",
-    "languagesTitle": "Bahasa"
+    "languagesTitle": "Bahasa",
+    "atsRole": "Full-Stack Developer | Digital Product Builder",
+    "atsSummaryTitle": "Ringkasan",
+    "atsToolsLabel": "Tools & teknologi",
+    "atsExperienceTitle": "Pengalaman Kerja",
+    "atsJobTitle": "Full-Stack Developer & Digital Product Builder (Freelance)",
+    "atsJobPlace": "Dar Dev, remote (Indonesia dan Kairo)",
+    "atsJobPoints": [
+      "Merancang dan membangun {count} proyek web: website bisnis, aplikasi web, sistem internal (ERP, manajemen travel, LMS), dan produk AI.",
+      "Merilis {live} aplikasi ke produksi yang dipakai pengguna nyata, dengan Next.js, React, TypeScript, Node.js, PostgreSQL, dan Vercel.",
+      "Membangun {delivered} sistem khusus sesuai alur kerja klien, dari analisis kebutuhan dan penulisan PRD sampai serah terima.",
+      "Mengintegrasikan fitur AI (OpenAI API, integrasi LLM, prompt engineering) ke produk edukasi dan asisten basis pengetahuan.",
+      "Mengerjakan seluruh siklus produk: riset kebutuhan, desain UI/UX di Figma, pengembangan full-stack, deployment, dan perbaikan setelah rilis."
+    ],
+    "atsProjectsTitle": "Proyek",
+    "atsRoleLabel": "Peran",
+    "atsNote": "PDF-nya tersimpan dalam format ATS-friendly: satu kolom, teks polos, tanpa foto dan ikon, jadi mudah dibaca sistem rekrutmen."
   },
   "contactPage": {
     "eyebrow": "Kontak",
