@@ -6,6 +6,7 @@ import {
 } from "@/data/stack";
 import { Reveal, StaggerReveal } from "./reveal";
 import { Container } from "./container";
+import { StackLogo } from "./stack-logo";
 
 /** Minimal geometric mark per category, drawn with the accent line motif. */
 function CategoryMark({ category }: { category: StackCategory }) {
@@ -80,8 +81,9 @@ export function TechStackSection() {
                     (item) => (
                       <span
                         key={item.slug}
-                        className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-foreground"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-foreground"
                       >
+                        <StackLogo slug={item.slug} />
                         {t(`items.${item.nameKey}`)}
                       </span>
                     )

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/container";
 import { PrintButton } from "@/components/print-button";
 import { WhatsAppIcon } from "@/components/contact-icons";
+import { StackLogo } from "@/components/stack-logo";
 import { getAllProjects } from "@/data/projects";
 import { STACK_CATEGORIES, STACK_ITEMS } from "@/data/stack";
 import { CV_EDUCATION, CV_LANGUAGES, CV_PROJECT_SLUGS, type CvEntry } from "@/data/cv";
@@ -216,7 +217,11 @@ export default async function CvPage({
                     <dt className="text-sm font-medium text-foreground">{tStack(cat.labelKey)}</dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">
                       {STACK_ITEMS.filter((item) => item.category === cat.key).map((item) => (
-                        <span key={item.slug} className="rounded-full bg-surface px-2.5 py-1 text-xs text-foreground">
+                        <span
+                          key={item.slug}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-xs text-foreground"
+                        >
+                          <StackLogo slug={item.slug} className="h-3 w-3 text-accent" />
                           {tStack(`items.${item.nameKey}`)}
                         </span>
                       ))}
