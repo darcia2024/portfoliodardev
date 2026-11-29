@@ -18,6 +18,7 @@ export function SiteHeader() {
     { href: "/work", label: t("work") },
     { href: "/about", label: t("about") },
     { href: "/profile", label: t("profile") },
+    { href: "/cv", label: t("cv") },
     { href: "/contact", label: t("contact") },
   ];
 

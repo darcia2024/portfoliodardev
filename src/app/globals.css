@@ -104,6 +104,13 @@ body {
   .print-cols-cover > * {
     grid-column: auto !important;
   }
+  .print-cols-cv {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr) !important;
+    column-gap: 2.5rem !important;
+  }
+  .print-cols-cv > * {
+    grid-column: auto !important;
+  }
   .print-block {
     break-inside: avoid;
   }

@@ -16,6 +16,7 @@
     "contact": "Contact",
     "letsTalk": "Get in touch",
     "profile": "Profile & Pricing",
+    "cv": "CV",
     "toggleMenu": "Toggle menu"
   },
   "footer": {
@@ -330,6 +331,35 @@
     "capabilitiesLabel": "Capabilities",
     "ctaText": "Open to product, engineering, AI, and brand work.",
     "ctaButton": "Get in touch"
+  },
+  "cvPage": {
+    "metaTitle": "Daru's CV",
+    "eyebrow": "Curriculum Vitae",
+    "role": "Digital Product Builder",
+    "location": "Indonesia · Cairo",
+    "locationLabel": "Location",
+    "websiteLabel": "Website",
+    "summary": "I build websites, web apps, internal systems, and AI products from idea to launch. Since {year} I have shipped {count} projects for umrah travel agencies, schools, organisations, and small businesses, handling product strategy, design, code, and deployment myself.",
+    "savePdf": "Save as PDF",
+    "contactMe": "WhatsApp Me",
+    "waMessage": "Hi Daru, I've seen your CV and would like to talk further.",
+    "experienceTitle": "Experience",
+    "jobTitle": "Freelance Digital Product Builder",
+    "jobPlace": "Dar Dev · working remotely from Indonesia and Cairo",
+    "present": "present",
+    "jobPoints": [
+      "Built {count} projects: business websites, web apps, internal systems, and AI products.",
+      "{live} projects are live and used by real users.",
+      "{delivered} systems built around a client's own workflow and handed over to them.",
+      "Handled every stage myself: gathering needs, writing the PRD, designing, building, and launching."
+    ],
+    "projectsTitle": "Selected projects",
+    "projectsNote": "A selection from {count} projects. Details and screenshots for all of them are at dardevs.vercel.app/work.",
+    "skillsTitle": "Skills",
+    "toolsTitle": "Tools",
+    "sectorsTitle": "Client sectors",
+    "educationTitle": "Education",
+    "languagesTitle": "Languages"
   },
   "contactPage": {
     "eyebrow": "Contact",

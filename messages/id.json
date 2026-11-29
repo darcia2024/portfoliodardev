@@ -16,7 +16,8 @@
     "contact": "Kontak",
     "letsTalk": "Hubungi Saya",
     "toggleMenu": "Buka menu",
-    "profile": "Profil & Harga"
+    "profile": "Profil & Harga",
+    "cv": "CV"
   },
   "footer": {
     "heading": "Yuk, bangun sesuatu.",
@@ -348,6 +349,35 @@
     "capabilitiesLabel": "Kemampuan",
     "ctaText": "Terbuka untuk kerja sama product, engineering, AI, dan brand.",
     "ctaButton": "Hubungi Saya"
+  },
+  "cvPage": {
+    "metaTitle": "CV Daru",
+    "eyebrow": "Curriculum Vitae",
+    "role": "Digital Product Builder",
+    "location": "Indonesia · Kairo",
+    "locationLabel": "Lokasi",
+    "websiteLabel": "Website",
+    "summary": "Saya membangun website, aplikasi web, sistem internal, dan produk AI dari ide sampai rilis. Sejak {year} saya sudah mengerjakan {count} proyek untuk travel umrah, lembaga pendidikan, organisasi, dan UMKM, dan menangani sendiri strategi produk, desain, kode, sampai deployment.",
+    "savePdf": "Simpan PDF",
+    "contactMe": "Chat WhatsApp",
+    "waMessage": "Halo Daru, saya sudah lihat CV Anda dan ingin ngobrol lebih lanjut.",
+    "experienceTitle": "Pengalaman",
+    "jobTitle": "Freelance Digital Product Builder",
+    "jobPlace": "Dar Dev · kerja jarak jauh dari Indonesia dan Kairo",
+    "present": "sekarang",
+    "jobPoints": [
+      "Membangun {count} proyek: website bisnis, aplikasi web, sistem internal, dan produk AI.",
+      "{live} proyek sudah live dan dipakai pengguna sungguhan.",
+      "{delivered} sistem dibuat khusus sesuai alur kerja klien lalu diserahkan ke klien.",
+      "Mengerjakan semuanya dari awal sampai akhir: menggali kebutuhan, menyusun PRD, mendesain, membangun, dan merilis."
+    ],
+    "projectsTitle": "Proyek pilihan",
+    "projectsNote": "Ini sebagian dari {count} proyek. Detail dan screenshot semuanya ada di dardevs.vercel.app/work.",
+    "skillsTitle": "Keahlian",
+    "toolsTitle": "Tools",
+    "sectorsTitle": "Bidang klien",
+    "educationTitle": "Pendidikan",
+    "languagesTitle": "Bahasa"
   },
   "contactPage": {
     "eyebrow": "Kontak",

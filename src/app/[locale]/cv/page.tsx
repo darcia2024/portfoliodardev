@@ -1,0 +1,259 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { Container } from "@/components/container";
+import { PrintButton } from "@/components/print-button";
+import { WhatsAppIcon } from "@/components/contact-icons";
+import { getAllProjects } from "@/data/projects";
+import { STACK_CATEGORIES, STACK_ITEMS } from "@/data/stack";
+import { CV_EDUCATION, CV_LANGUAGES, CV_PROJECT_SLUGS, type CvEntry } from "@/data/cv";
+import { EMAIL_ADDRESS, WHATSAPP_DISPLAY, createWhatsAppUrl } from "@/lib/contact";
+
+const CAPABILITY_KEYS = ["product", "engineering", "ai", "design"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "cvPage" });
+  return { title: t("metaTitle"), description: t("role") };
+}
+
+function SideHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="border-b border-border pb-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-2">
+      {children}
+    </h2>
+  );
+}
+
+function MainHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="border-b border-border pb-3 font-display text-2xl tracking-tight text-foreground">
+      {children}
+    </h2>
+  );
+}
+
+export default async function CvPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const lang = locale === "id" ? "id" : "en";
+  const t = await getTranslations("cvPage");
+  const tCapabilities = await getTranslations("capabilities");
+  const tStack = await getTranslations("stack");
+  const tStatus = await getTranslations("status");
+  const tProfile = await getTranslations("profilePage");
+
+  const projects = getAllProjects(locale);
+  const startYear = Math.min(...projects.map((p) => Number(p.year)).filter(Boolean));
+  const counts = {
+    count: projects.length,
+    live: projects.filter((p) => p.status === "production").length,
+    delivered: projects.filter((p) => p.status === "client-delivery").length,
+  };
+  const selected = CV_PROJECT_SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(
+    (p) => p !== undefined
+  );
+  const jobPoints = (t.raw("jobPoints") as string[]).map((point) =>
+    point
+      .replace("{count}", String(counts.count))
+      .replace("{live}", String(counts.live))
+      .replace("{delivered}", String(counts.delivered))
+  );
+  const sectors = tProfile.raw("sectors") as string[];
+
+  const contacts = [
+    ["WhatsApp", WHATSAPP_DISPLAY],
+    ["Email", EMAIL_ADDRESS],
+    [t("websiteLabel"), "dardevs.vercel.app"],
+    [t("locationLabel"), t("location")],
+  ];
+
+  const extraSections: [string, CvEntry[]][] = [
+    [t("educationTitle"), CV_EDUCATION],
+    [t("languagesTitle"), CV_LANGUAGES],
+  ];
+
+  return (
+    <>
+      {/* Header */}
+      <section className="pt-8 pb-8 sm:pt-16 sm:pb-12">
+        <Container className="print-cols-cv grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="flex items-start gap-4 sm:gap-6 lg:col-span-8">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface sm:h-28 sm:w-28">
+              <Image
+                src="/dar-dev.png"
+                alt="Daru"
+                fill
+                sizes="112px"
+                priority
+                className="object-cover object-[56%_18%]"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="kicker">{t("eyebrow")}</p>
+              <h1 className="mt-2 font-display text-4xl leading-none tracking-tight text-foreground sm:mt-3 sm:text-6xl">
+                Daru
+              </h1>
+              <p className="mt-2 font-display text-lg tracking-tight text-accent sm:text-2xl">{t("role")}</p>
+            </div>
+          </div>
+
+          <dl className="rounded-2xl bg-surface px-5 py-3 text-[0.8rem] sm:px-6 sm:py-4 sm:text-sm lg:col-span-4">
+            {contacts.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-4 py-1.5">
+                <dt className="text-muted">{label}</dt>
+                <dd className="text-right text-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+
+        <Container>
+          <p className="mt-6 max-w-3xl text-pretty text-[0.95rem] leading-relaxed text-muted sm:mt-8 sm:text-lg">
+            {t("summary", { year: startYear, count: counts.count })}
+          </p>
+          <div className="no-print mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+            <PrintButton
+              label={t("savePdf")}
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm text-background transition-colors hover:bg-accent sm:px-7 dark:bg-background dark:text-foreground dark:border dark:border-foreground/30 dark:hover:border-accent"
+            />
+            <a
+              href={createWhatsAppUrl(t("waMessage"))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-foreground/30 px-4 py-3 text-sm text-foreground transition-colors hover:border-accent hover:text-accent sm:px-7"
+            >
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
+              {t("contactMe")}
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* Body */}
+      <section className="border-t border-border py-8 sm:py-14">
+        <Container className="print-cols-cv grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="space-y-10 lg:col-span-8">
+            <div>
+              <MainHeading>{t("experienceTitle")}</MainHeading>
+              <div className="print-block mt-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-lg font-medium text-foreground">{t("jobTitle")}</h3>
+                  <p className="font-mono text-xs text-muted-2">
+                    {startYear} – {t("present")}
+                  </p>
+                </div>
+                <p className="mt-1 text-sm text-muted">{t("jobPlace")}</p>
+                <ul className="mt-3 space-y-1.5 text-[0.95rem] leading-relaxed text-muted">
+                  {jobPoints.map((point) => (
+                    <li key={point} className="flex gap-2.5">
+                      <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <MainHeading>{t("projectsTitle")}</MainHeading>
+              <ul className="divide-y divide-border">
+                {selected.map((project) => (
+                  <li key={project.slug} className="print-block py-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="text-base font-medium text-foreground">
+                        <Link href={`/work/${project.slug}`} className="hover:text-accent">
+                          {project.title}
+                        </Link>
+                      </h3>
+                      <p className="font-mono text-xs text-muted-2">
+                        {project.year} · {tStatus(project.status)}
+                      </p>
+                    </div>
+                    <p className="mt-0.5 text-sm text-accent">{project.type}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{project.shortDescription}</p>
+                    {project.role && (
+                      <p className="mt-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-muted-2">
+                        {project.role.join(" · ")}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-muted-2">{t("projectsNote", { count: counts.count })}</p>
+            </div>
+          </div>
+
+          <aside className="space-y-8 lg:col-span-4">
+            <div>
+              <SideHeading>{t("skillsTitle")}</SideHeading>
+              <dl className="mt-4 space-y-4">
+                {CAPABILITY_KEYS.map((key) => (
+                  <div key={key} className="print-block">
+                    <dt className="text-sm font-medium text-foreground">{tCapabilities(`${key}.title`)}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-muted">
+                      {(tCapabilities.raw(`${key}.items`) as string[]).join(", ")}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div>
+              <SideHeading>{t("toolsTitle")}</SideHeading>
+              <dl className="mt-4 space-y-4">
+                {STACK_CATEGORIES.map((cat) => (
+                  <div key={cat.key} className="print-block">
+                    <dt className="text-sm font-medium text-foreground">{tStack(cat.labelKey)}</dt>
+                    <dd className="mt-2 flex flex-wrap gap-1.5">
+                      {STACK_ITEMS.filter((item) => item.category === cat.key).map((item) => (
+                        <span key={item.slug} className="rounded-full bg-surface px-2.5 py-1 text-xs text-foreground">
+                          {tStack(`items.${item.nameKey}`)}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="print-block">
+              <SideHeading>{t("sectorsTitle")}</SideHeading>
+              <ul className="mt-4 space-y-1.5 text-sm text-muted">
+                {sectors.map((sector) => (
+                  <li key={sector}>{sector}</li>
+                ))}
+              </ul>
+            </div>
+
+            {extraSections
+              .filter(([, entries]) => entries.length > 0)
+              .map(([title, entries]) => (
+                <div key={title} className="print-block">
+                  <SideHeading>{title}</SideHeading>
+                  <ul className="mt-4 space-y-3">
+                    {entries.map((entry) => (
+                      <li key={entry.title[lang]}>
+                        <p className="text-sm font-medium text-foreground">{entry.title[lang]}</p>
+                        <p className="text-sm text-muted">{entry.place[lang]}</p>
+                        {entry.period && <p className="font-mono text-xs text-muted-2">{entry.period}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+          </aside>
+        </Container>
+      </section>
+    </>
+  );
+}
