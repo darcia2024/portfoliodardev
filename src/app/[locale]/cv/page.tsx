@@ -8,10 +8,36 @@ import { WhatsAppIcon } from "@/components/contact-icons";
 import { StackLogo } from "@/components/stack-logo";
 import { getAllProjects } from "@/data/projects";
 import { STACK_CATEGORIES, STACK_ITEMS } from "@/data/stack";
-import { CV_EDUCATION, CV_LANGUAGES, CV_PROJECT_SLUGS, type CvEntry } from "@/data/cv";
+import { CV_EDUCATION, CV_GROUPS, CV_LANGUAGES, CV_PROJECT_SLUGS, type CvEntry } from "@/data/cv";
 import { EMAIL_ADDRESS, WHATSAPP_DISPLAY, createWhatsAppUrl } from "@/lib/contact";
 
 const CAPABILITY_KEYS = ["product", "engineering", "ai", "design"] as const;
+
+type CvProject = ReturnType<typeof getAllProjects>[number];
+
+/**
+ * Splits projects into the CV_GROUPS kinds. Within a group the CV_PROJECT_SLUGS
+ * picks come first, in that order, and get the full write-up; the rest follow.
+ */
+function groupProjects(projects: CvProject[]) {
+  const featuredOrder = CV_PROJECT_SLUGS as readonly string[];
+  const placed = new Set<string>(CV_GROUPS.flatMap((group) => group.slugs));
+  const groups: { key: string; slugs: readonly string[] }[] = [
+    ...CV_GROUPS,
+    { key: "other", slugs: projects.map((p) => p.slug).filter((slug) => !placed.has(slug)) },
+  ];
+  return groups
+    .map(({ key, slugs }) => {
+      const items = slugs
+        .map((slug) => projects.find((p) => p.slug === slug))
+        .filter((p) => p !== undefined);
+      const featured = items
+        .filter((p) => featuredOrder.includes(p.slug))
+        .sort((a, b) => featuredOrder.indexOf(a.slug) - featuredOrder.indexOf(b.slug));
+      return { key, featured, rest: items.filter((p) => !featuredOrder.includes(p.slug)) };
+    })
+    .filter((group) => group.featured.length + group.rest.length > 0);
+}
 
 /** Project copy uses " , " where a dash was dropped; read as a normal comma. */
 function tidy(text: string) {
@@ -65,9 +91,6 @@ export default async function CvPage({
     live: projects.filter((p) => p.status === "production").length,
     delivered: projects.filter((p) => p.status === "client-delivery").length,
   };
-  const selected = CV_PROJECT_SLUGS.map((slug) => projects.find((p) => p.slug === slug)).filter(
-    (p) => p !== undefined
-  );
   const jobPoints = (t.raw("jobPoints") as string[]).map((point) =>
     point
       .replace("{count}", String(counts.count))
@@ -102,10 +125,8 @@ export default async function CvPage({
   const enStack = await getTranslations({ locale: "en", namespace: "stack" });
   const enStatus = await getTranslations({ locale: "en", namespace: "status" });
   const enProjects = getAllProjects("en");
-  const enSelected = CV_PROJECT_SLUGS.map((slug) => enProjects.find((p) => p.slug === slug)).filter(
-    (p) => p !== undefined
-  );
-  const enOthers = enProjects.filter((p) => !(CV_PROJECT_SLUGS as readonly string[]).includes(p.slug));
+  const enGroups = groupProjects(enProjects);
+  const groups = groupProjects(projects);
   const atsAbout = (en.raw("aboutParagraphs") as string[]).map(fill);
   const atsPoints = (en.raw("atsJobPoints") as string[]).map(fill);
   const toolNames = STACK_ITEMS.map((item) => enStack(`items.${item.nameKey}`)).join(", ");
@@ -167,13 +188,18 @@ export default async function CvPage({
           </ul>
         </section>
 
-        <section>
-          <h2>{en("atsFeaturedTitle")}</h2>
-          {enSelected.map((project) => (
-            <div key={project.slug} className="cv-ats-item cv-ats-project">
+        <section className="cv-ats-projects">
+          <h2>{en("atsProjectsTitle")}</h2>
+          {enGroups.map((group) => (
+            <div key={group.key} className="cv-ats-group">
               <h3>
-                {project.title} | {project.type} | {project.year} | {enStatus(project.status)}
+                {en(`groups.${group.key}`)} ({group.featured.length + group.rest.length})
               </h3>
+          {group.featured.map((project) => (
+            <div key={project.slug} className="cv-ats-item cv-ats-project">
+              <h4>
+                {project.title} | {project.type} | {project.year} | {enStatus(project.status)}
+              </h4>
               <p>{tidy(project.summary ?? project.shortDescription)}</p>
               {project.outcomes && project.outcomes.length > 0 && (
                 <>
@@ -199,20 +225,20 @@ export default async function CvPage({
               )}
             </div>
           ))}
-        </section>
-
-        <section>
-          <h2>{en("atsOtherTitle")}</h2>
-          <ul>
-            {enOthers.map((project) => (
-              <li key={project.slug}>
-                <strong>
-                  {project.title} ({project.type}, {project.year}, {enStatus(project.status)}):
-                </strong>{" "}
-                {tidy(project.shortDescription)}
-              </li>
-            ))}
-          </ul>
+              {group.rest.length > 0 && (
+                <ul>
+                  {group.rest.map((project) => (
+                    <li key={project.slug}>
+                      <strong>
+                        {project.title} ({project.type}, {project.year}, {enStatus(project.status)}):
+                      </strong>{" "}
+                      {tidy(project.shortDescription)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
           <p style={{ marginTop: "8pt" }}>{en("atsProjectsNote")}</p>
         </section>
 
@@ -327,8 +353,14 @@ export default async function CvPage({
 
             <div>
               <MainHeading>{t("projectsTitle")}</MainHeading>
+              {groups.map((group) => (
+                <div key={group.key} className="mt-6">
+                  <h3 className="flex items-baseline gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+                    {t(`groups.${group.key}`)}
+                    <span className="text-muted-2">{group.featured.length + group.rest.length}</span>
+                  </h3>
               <ul className="divide-y divide-border">
-                {selected.map((project) => (
+                {group.featured.map((project) => (
                   <li key={project.slug} className="print-block py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h3 className="text-base font-medium text-foreground">
@@ -351,8 +383,26 @@ export default async function CvPage({
                     )}
                   </li>
                 ))}
+                {group.rest.map((project) => (
+                  <li key={project.slug} className="py-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <p className="text-sm text-foreground">
+                        <Link href={`/work/${project.slug}`} className="font-medium hover:text-accent">
+                          {project.title}
+                        </Link>
+                        <span className="text-muted"> · {project.type}</span>
+                      </p>
+                      <p className="font-mono text-xs text-muted-2">
+                        {project.year} · {tStatus(project.status)}
+                      </p>
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{tidy(project.shortDescription)}</p>
+                  </li>
+                ))}
               </ul>
-              <p className="mt-2 text-sm text-muted-2">{t("projectsNote", { count: counts.count })}</p>
+                </div>
+              ))}
+              <p className="mt-4 text-sm text-muted-2">{t("atsProjectsNoteWeb")}</p>
             </div>
           </div>
 

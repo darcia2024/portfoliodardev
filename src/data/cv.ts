@@ -10,6 +10,57 @@ export const CV_PROJECT_SLUGS = [
   "talqeeh",
 ] as const;
 
+/**
+ * Every project sorted by what kind of thing it is, in the order the CV shows
+ * the groups. A project missing from every group lands in "other".
+ */
+export const CV_GROUPS = [
+  {
+    key: "erp",
+    slugs: [
+      "katalis-erp",
+      "hamasah-international",
+      "el-massa-travel-management-system",
+      "kpi-ppmi-mesir",
+      "barber-member-system",
+      "igh-tour",
+    ],
+  },
+  {
+    key: "webApp",
+    slugs: [
+      "umrahme",
+      "markaz-fiqih",
+      "perisa-azhariyah",
+      "nemsyi",
+      "kael",
+      "jalan-cahaya",
+      "deenme",
+      "masisir-life",
+      "jembar-diesel",
+      "stroll-around",
+    ],
+  },
+  { key: "ai", slugs: ["aina", "kelas-aigypt", "talqeeh"] },
+  {
+    key: "website",
+    slugs: [
+      "dreammecca",
+      "pgs-tour",
+      "temantiket",
+      "oslo-park",
+      "symp",
+      "rudy-alfarizi",
+      "itinerary-mesir",
+      "darcia-wedding-invitation",
+    ],
+  },
+  {
+    key: "landing",
+    slugs: ["aterra", "gallop-madinah", "valeoora", "babas-hasan", "skolahin", "elevgro"],
+  },
+] as const;
+
 type Localized = { id: string; en: string };
 
 export type CvEntry = {

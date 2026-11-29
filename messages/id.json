@@ -371,7 +371,7 @@
       "{delivered} sistem dibuat khusus sesuai alur kerja klien lalu diserahkan ke klien.",
       "Mengerjakan semuanya dari awal sampai akhir: menggali kebutuhan, menyusun PRD, mendesain, membangun, dan merilis."
     ],
-    "projectsTitle": "Proyek pilihan",
+    "projectsTitle": "Proyek",
     "projectsNote": "Ini sebagian dari {count} proyek. Detail dan screenshot semuanya ada di dardevs.vercel.app/work.",
     "skillsTitle": "Keahlian",
     "toolsTitle": "Tools",
@@ -403,6 +403,8 @@
     "atsOtherTitle": "Proyek Lainnya",
     "atsKeyWorkLabel": "Hasil kerja",
     "atsTechLabel": "Teknologi",
+    "atsProjectsNoteWeb": "Klik nama proyek untuk lihat detail dan screenshot-nya.",
+    "groups": { "erp": "ERP & Sistem Internal", "webApp": "Aplikasi Web & Platform", "ai": "Produk AI", "website": "Website", "landing": "Landing Page", "other": "Proyek Lainnya" },
     "atsNote": "PDF-nya tersimpan dalam bahasa Inggris dan format ATS-friendly: satu kolom, teks polos, tanpa foto dan ikon, jadi mudah dibaca sistem rekrutmen."
   },
   "contactPage": {

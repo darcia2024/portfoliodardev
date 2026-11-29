@@ -353,7 +353,7 @@
       "{delivered} systems built around a client's own workflow and handed over to them.",
       "Handled every stage myself: gathering needs, writing the PRD, designing, building, and launching."
     ],
-    "projectsTitle": "Selected projects",
+    "projectsTitle": "Projects",
     "projectsNote": "A selection from {count} projects. Details and screenshots for all of them are at dardevs.vercel.app/work.",
     "skillsTitle": "Skills",
     "toolsTitle": "Tools",
@@ -385,6 +385,8 @@
     "atsOtherTitle": "Other Projects",
     "atsKeyWorkLabel": "Key work",
     "atsTechLabel": "Tech",
+    "atsProjectsNoteWeb": "Click a project name to see its details and screenshots.",
+    "groups": { "erp": "ERP & Internal Systems", "webApp": "Web Apps & Platforms", "ai": "AI Products", "website": "Websites", "landing": "Landing Pages", "other": "Other Projects" },
     "atsProjectsNote": "Screenshots and full case studies for every project: dardevs.vercel.app/work",
     "atsNote": "The PDF is saved in English in an ATS-friendly format: one column, plain text, no photo or icons, so hiring systems can read it."
   },
